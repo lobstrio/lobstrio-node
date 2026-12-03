@@ -50,7 +50,8 @@ describe('run', () => {
     expect(call.headers.authorization).toBe('Bearer test_key');
     expect(call.headers['content-type']).toBe('application/json');
     expect(call.headers['idempotency-key']).toMatch(UUID);
-    expect(call.headers['user-agent']).toMatch(/^lobstrio-node\/1\.1\.0 \(node\/\d+/);
+    // The SDK's own version, whatever the release: a pinned one failed every bump (1.2.0, 27/11).
+    expect(call.headers['user-agent'].startsWith(`lobstrio-node/${VERSION} (node/`)).toBe(true);
     expect(run).toBeInstanceOf(Run);
     expect(run.id).toBe(body.id);
     expect(run.count).toBe(2);
