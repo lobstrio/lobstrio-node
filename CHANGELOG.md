@@ -3,6 +3,33 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.0 (2026-12-03)
+
+### Added
+
+- `bienici/listings/get`: its typed method, options and record.
+- `bienici/listings/search`: its typed method, options and record.
+- `booking/hotels/get`: its typed method, options and record.
+- `booking/hotels/search`: its typed method, options and record.
+- `expedia/reviews/list`: its typed method, options and record.
+- `facebook_marketplace/messages/list`: its typed method, options and record.
+- `facebook_marketplace/messages/send`: its typed method, options and record.
+- `google_maps/photos/list`: its typed method, options and record.
+- `leboncoin/conversations/list`: its typed method, options and record.
+- `leboncoin/messages/list`: its typed method, options and record.
+- `leboncoin/messages/send`: its typed method, options and record.
+- `pinterest/pins/get`: its typed method, options and record.
+- `pinterest/pins/search`: its typed method, options and record.
+- `stackoverflow/questions/get`: its typed method, options and record.
+- `stackoverflow/questions/search`: its typed method, options and record.
+- `youtube/channels/get`: its typed method, options and record.
+- `youtube/channels/search`: its typed method, options and record.
+- `youtube/comments/list`: its typed method, options and record.
+- `youtube/transcripts/get`: its typed method, options and record.
+- `youtube/videos/get`: its typed method, options and record.
+- `youtube/videos/list`: its typed method, options and record.
+- `youtube/videos/search`: its typed method, options and record.
+
 ## 1.2.0 (2026-11-27)
 
 ### Added
