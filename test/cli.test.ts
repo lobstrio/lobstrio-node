@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { USAGE, UsageError, main, parseArgs, parseOptions, parseValue } from '../src/cli.js';
 import { Lobstr } from '../src/index.js';
+import { VERSION } from '../src/version.js';
 import { answer, apiError, json, mockFetch, pages } from './helpers.js';
 import type { Call } from './helpers.js';
 
@@ -193,6 +194,6 @@ describe('the other commands', () => {
     expect(await h.run(['--help'])).toBe(0);
     expect(h.stdout()).toBe(USAGE);
     expect(await h.run(['--version'])).toBe(0);
-    expect(h.stdout().endsWith('1.1.0\n')).toBe(true);
+    expect(h.stdout().endsWith(`${VERSION}\n`)).toBe(true);
   });
 });
