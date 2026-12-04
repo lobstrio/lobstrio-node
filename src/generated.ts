@@ -752,7 +752,7 @@ export interface AirbnbReviewsListRecord {
 /**
  * The options of `bienici/listings/get`.
  *
- * One Bien'Ici listing, whole, with its seller's contact (name, phone, address, RCS).
+ * One Bien'ici listing, whole, with its seller's contact (name, phone, address, RCS).
  */
 export interface BieniciListingsGetOptions {
   /**
@@ -767,23 +767,23 @@ export interface BieniciListingsGetOptions {
 export interface BieniciListingsGetRecord {
   /** The kind of record: a listing, whichever site it comes from. */
   object: 'listing';
-  /** Bien'Ici's listing id (apimo-86794775); repeated in ids.listing_id. */
+  /** Bien'ici's listing id (apimo-86794775); repeated in ids.listing_id. */
   id: string;
   /** The listing on bienici.com. */
   url: string;
   /** buy or rent. */
   transaction: string | null;
-  /** Bien'Ici's kind of listing: buy, rent, prestige (a luxury property for sale), lifeAnnuitySale (a life annuity sale, viager: its price is the down payment, the annuity in life_annuity). */
+  /** Bien'ici's kind of listing: buy, rent, prestige (a luxury property for sale), lifeAnnuitySale (a life annuity sale, viager: its price is the down payment, the annuity in life_annuity). */
   ad_type: string | null;
-  /** Bien'Ici's type: flat, house, programme (a new-build programme), parking, terrain, building, office, premises, shop, castle, loft, townhouse, annexe, others. */
+  /** Bien'ici's type: flat, house, programme (a new-build programme), parking, terrain, building, office, premises, shop, castle, loft, townhouse, annexe, others. */
   property_type: string | null;
-  /** Bien'Ici's subtype, when it gives one (unknown on most). */
+  /** Bien'ici's subtype, when it gives one (unknown on most). */
   property_subtype: string | null;
   /** The seller's title for the listing. */
   title: string | null;
-  /** Bien'Ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's page alone gives it. */
+  /** Bien'ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's page alone gives it. */
   generated_title: string | null;
-  /** The seller's text, whole, as Bien'Ici holds it (its line breaks as <br>, a link as a <span>). */
+  /** The seller's text, whole, as Bien'ici holds it (its line breaks as <br>, a link as a <span>). */
   description: string | null;
   /** The seller's own reference for the property. */
   reference: string | null;
@@ -795,9 +795,9 @@ export interface BieniciListingsGetRecord {
   } | null;
   /** A sale's price without the agency's fees, in euros, as the seller gives it. */
   price_without_fees: number | null;
-  /** Bien'Ici's price per m²: price over living_area, in euros; null for a life annuity sale. */
+  /** Bien'ici's price per m²: price over living_area, in euros; null for a life annuity sale. */
   price_per_m2: number | null;
-  /** Bien'Ici's mark of a price that went down. */
+  /** Bien'ici's mark of a price that went down. */
   has_price_dropped: boolean | null;
   /** A new build sold at a reduced VAT rate. */
   has_reduced_vat: boolean | null;
@@ -841,7 +841,7 @@ export interface BieniciListingsGetRecord {
     agency_fee: number | null;
     /** The tenant's share of the inventory of fixtures (état des lieux). */
     inventory_fee: number | null;
-    /** The lease's term, as Bien'Ici gives it. */
+    /** The lease's term, as Bien'ici gives it. */
     lease_term: number | null;
   } | null;
   /** The rooms (pièces); null for a programme (its range in programme). */
@@ -879,7 +879,7 @@ export interface BieniciListingsGetRecord {
   exposure: string | null;
   /** The heating, in French as written: gaz individuel, sol individuel. */
   heating: string | null;
-  /** The optical fibre at the address, Bien'Ici's words: deploye (deployed), en cours de deploiement. */
+  /** The optical fibre at the address, Bien'ici's words: deploye (deployed), en cours de deploiement. */
   fiber: string | null;
   /** The providers of electric vehicle charging points in the building: zeplug. */
   ev_charging_providers: string[];
@@ -979,10 +979,10 @@ export interface BieniciListingsGetRecord {
     postal_code: string | null;
     /** 69, 2A. */
     department_code: string | null;
-    /** Bien'Ici's neighbourhood or city the listing is in. */
+    /** Bien'ici's neighbourhood or city the listing is in. */
     district: {
       id: number | null;
-      /** neighbourhood: a part of a city (Lyon 1er Arrondissement - Bas des Pentes - Presqu'île); town: a town as a whole (Chazay-d'Azergues); city: a city or an arrondissement as a whole (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'Ici knows the postal code alone. Another word or number is a kind Bien'Ici added since 02/12/2026. */
+      /** neighbourhood: a part of a city (Lyon 1er Arrondissement - Bas des Pentes - Presqu'île); town: a town as a whole (Chazay-d'Azergues); city: a city or an arrondissement as a whole (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'ici knows the postal code alone. Another word or number is a kind Bien'ici added since 02/12/2026. */
       kind: string | null;
       /** Lyon 8e Arrondissement - Grand Trou - Moulin à vent - Petite Guille. */
       name: string | null;
@@ -995,18 +995,18 @@ export interface BieniciListingsGetRecord {
     is_address_known: boolean | null;
     latitude: number | null;
     longitude: number | null;
-    /** exact: the coordinates are the property's; disk: the property is within radius_m of them, as the seller chose to blur it; cityOrArrondissement or postalCode: the coordinates are the centre of the city or postal code, all Bien'Ici knows; not-found: Bien'Ici could not place it (no coordinates). */
+    /** exact: the coordinates are the property's; disk: the property is within radius_m of them, as the seller chose to blur it; cityOrArrondissement or postalCode: the coordinates are the centre of the city or postal code, all Bien'ici knows; not-found: Bien'ici could not place it (no coordinates). */
     precision: string | null;
     /** A blurred position's radius, in metres. */
     radius_m: number | null;
     /** The area the property is in: west, south, east, north. */
     bbox: Array<number | null> | null;
-    /** Where the precision comes from, in Bien'Ici's words: accounts (the seller's account), positionPrecision (the position the seller gave), standard. */
+    /** Where the precision comes from, in Bien'ici's words: accounts (the seller's account), positionPrecision (the position the seller gave), standard. */
     precision_origin: string | null;
   };
   /** Every photo, in the listing's order. */
   photos: Array<{
-    /** Bien'Ici's copy. */
+    /** Bien'ici's copy. */
     url: string;
     /** The seller's own file. */
     original_url: string | null;
@@ -1022,19 +1022,19 @@ export interface BieniciListingsGetRecord {
     /** The tour, in French as written: photos 360, déplacements suivi. */
     type: string | null;
     preview_url: string | null;
-    /** Bien'Ici checked the tour and shows it. */
+    /** Bien'ici checked the tour and shows it. */
     is_accepted: boolean | null;
     is_highlighted: boolean | null;
-    /** Why Bien'Ici could not read it: 403 Forbidden. */
+    /** Why Bien'ici could not read it: 403 Forbidden. */
     error: string | null;
-    /** The tour opens with a Bien'Ici account's id alone, which the page adds to url. */
+    /** The tour opens with a Bien'ici account's id alone, which the page adds to url. */
     requires_account: boolean | null;
   }>;
   /** The seller's documents: a programme's brochure. */
   documents: Array<{
     /** brochure. */
     type: string | null;
-    /** Bien'Ici's copy. */
+    /** Bien'ici's copy. */
     url: string | null;
     /** The seller's own file. */
     source_url: string | null;
@@ -1088,22 +1088,22 @@ export interface BieniciListingsGetRecord {
     is_on_the_market: boolean | null;
     /** The seller closed the listing. */
     is_closed_by_user: boolean | null;
-    /** Imported from the seller's software, not typed on Bien'Ici. */
+    /** Imported from the seller's software, not typed on Bien'ici. */
     is_auto_imported: boolean | null;
     /** Paid to be put forward (À la une). */
     is_featured: boolean | null;
     /** Paid to stand out in the list. */
     is_highlighted: boolean | null;
-    /** Paid to stand out on Bien'Ici's 3D map. */
+    /** Paid to stand out on Bien'ici's 3D map. */
     is_highlighted_3d: boolean | null;
-    /** Put among a relevance page's listings by Bien'Ici's boost. */
+    /** Put among a relevance page's listings by Bien'ici's boost. */
     is_boosted: boolean | null;
     /** Sold by this agency alone. */
     is_exclusive_mandate: boolean | null;
-    /** Shown on Bien'Ici alone. */
+    /** Shown on Bien'ici alone. */
     is_bienici_exclusive: boolean | null;
   };
-  /** When the listing was put online on Bien'Ici, UTC; null when Bien'Ici does not show it. */
+  /** When the listing was put online on Bien'ici, UTC; null when Bien'ici does not show it. */
   published_at: string | null;
   /** Its last change, UTC. */
   updated_at: string | null;
@@ -1125,12 +1125,12 @@ export interface BieniciListingsGetRecord {
     } | null;
     /** The seller takes messages (its address is never shown). */
     has_email: boolean | null;
-    /** How Bien'Ici forwards the messages: normal, or the developer's own system. */
+    /** How Bien'ici forwards the messages: normal, or the developer's own system. */
     email_type: string | null;
     /** A professional, not a private owner. */
     is_pro: boolean | null;
     is_agency: boolean | null;
-    /** Bien'Ici's id of the agency: netty-ag694470. */
+    /** Bien'ici's id of the agency: netty-ag694470. */
     agency_id: string | null;
     /** The agency's page on bienici.com. */
     agency_page_url: string | null;
@@ -1144,17 +1144,17 @@ export interface BieniciListingsGetRecord {
     /** The professional bodies it belongs to: fnaim. */
     affiliations: string[];
     website_url: string | null;
-    /** Calls go through a number of Bien'Ici's that counts them. */
+    /** Calls go through a number of Bien'ici's that counts them. */
     has_call_tracking: boolean | null;
     logo_url: string | null;
     /** Where to book a visit online. */
     meeting_url: string | null;
     /** The seller's id in its software's feed: pietrapolis-lyon-1. */
     customer_id: string | null;
-    /** The seller's accounts at Bien'Ici. */
+    /** The seller's accounts at Bien'ici. */
     account_ids: string[];
   };
-  /** Every id Bien'Ici gives with the listing. */
+  /** Every id Bien'ici gives with the listing. */
   ids: {
     listing_id: string;
     reference: string | null;
@@ -1170,11 +1170,11 @@ export interface BieniciListingsGetRecord {
 /**
  * The options of `bienici/listings/search`.
  *
- * One page of a Bien'Ici search, up to 24 listings to buy or to rent in France, with every field Bien'Ici gives.
+ * One page of a Bien'ici search, up to 24 listings to buy or to rent in France, with every field Bien'ici gives.
  */
 export interface BieniciListingsSearchOptions {
   /**
-   * Where: places as a person types them in Bien'Ici's search box (a city, a district of Paris, Lyon or Marseille, a department, a region, a postal code), each the first place the box suggests for it; or a place by Bien'Ici's zone, as a search's request names it (zone/-120965 is Lyon); or France, the whole country. Several places are searched together. Name a department with its number, as the box lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region Auvergne-Rhône-Alpes first. Each record's location.department_code says where it is.
+   * Where: places as a person types them in Bien'ici's search box (a city, a district of Paris, Lyon or Marseille, a department, a region, a postal code), each the first place the box suggests for it; or a place by Bien'ici's zone, as a search's request names it (zone/-120965 is Lyon); or France, the whole country. Several places are searched together. Name a department with its number, as the box lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region Auvergne-Rhône-Alpes first. Each record's location.department_code says where it is.
    * @example ["Lyon"]
    * @example ["Paris 11e","Paris 12e"]
    * @example ["Rhône (69)"]
@@ -1224,13 +1224,13 @@ export interface BieniciListingsSearchOptions {
    */
   condition?: 'any' | 'new' | 'old';
   /**
-   * The boxes of Bien'Ici's advanced search, each one narrowing the search to the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool, separate toilets, furnished, unfurnished, a building plot, no work or work to do, fibre deployed, an electric vehicle charging point, access for disabled people, flat sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with photos; life annuities only or excluded, bare ownership only or excluded; in a student, senior, tourism or managed residence, or in none; eligible to the Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a listing can match while its own fields say nothing of it (02/12: 13 flats of 24 found with a balcony said it in their description alone).
+   * The boxes of Bien'ici's advanced search, each one narrowing the search to the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool, separate toilets, furnished, unfurnished, a building plot, no work or work to do, fibre deployed, an electric vehicle charging point, access for disabled people, flat sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a single-storey house; an exclusive mandate, a 3D model, in preview on Bien'ici, with photos; life annuities only or excluded, bare ownership only or excluded; in a student, senior, tourism or managed residence, or in none; eligible to the Denormandie law. Bien'ici matches them its own way, from the listing's text too: a listing can match while its own fields say nothing of it (02/12: 13 flats of 24 found with a balcony said it in their description alone).
    * @default []
    * @example ["balcony","elevator"]
    */
   features?: Array<'balcony' | 'terrace' | 'balcony_or_terrace' | 'cellar' | 'parking' | 'garden' | 'door_code' | 'intercom' | 'caretaker' | 'elevator' | 'fireplace' | 'pool' | 'separate_toilet' | 'furnished' | 'unfurnished' | 'building_plot' | 'no_work_needed' | 'work_needed' | 'fiber' | 'ev_charging' | 'disabled_access' | 'flat_sharing' | 'duplex' | 'top_floor' | 'ground_floor' | 'not_ground_floor' | 'single_storey' | 'exclusive_mandate' | 'model_3d' | 'preview' | 'with_photos' | 'life_annuity_only' | 'no_life_annuity' | 'bare_ownership_only' | 'no_bare_ownership' | 'student_residence' | 'senior_residence' | 'tourism_residence' | 'managed_residence' | 'not_in_residence' | 'denormandie_eligible'>;
   /**
-   * The order, as the search page's sort menu offers it: Bien'Ici's relevance, the newest first, the lowest or highest price, the lowest or highest price per m², the smallest or largest living area first. By price per m², Bien'Ici reads a sale's price before agency fees when the seller gives one, not price_per_m2: to find the cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down payment alone: the feature no_life_annuity leaves them out.
+   * The order, as the search page's sort menu offers it: Bien'ici's relevance, the newest first, the lowest or highest price, the lowest or highest price per m², the smallest or largest living area first. By price per m², Bien'ici reads a sale's price before agency fees when the seller gives one, not price_per_m2: to find the cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down payment alone: the feature no_life_annuity leaves them out.
    * @default "relevance"
    */
   sort?: 'relevance' | 'newest' | 'lowest_price' | 'highest_price' | 'lowest_price_per_m2' | 'highest_price_per_m2' | 'smallest' | 'largest';
@@ -1245,27 +1245,27 @@ export interface BieniciListingsSearchOptions {
 
 /** A record of `bienici/listings/search`. */
 export interface BieniciListingsSearchRecord {
-  /** Its place in the search, across pages of 24: page 2 starts at 25. A page sorted by relevance can hold one or two listings more than 24 (Bien'Ici's boosted ones), numbered on. */
+  /** Its place in the search, across pages of 24: page 2 starts at 25. A page sorted by relevance can hold one or two listings more than 24 (Bien'ici's boosted ones), numbered on. */
   position: number;
   /** The kind of record: a listing, whichever site it comes from. */
   object: 'listing';
-  /** Bien'Ici's listing id (apimo-86794775); repeated in ids.listing_id. */
+  /** Bien'ici's listing id (apimo-86794775); repeated in ids.listing_id. */
   id: string;
   /** The listing on bienici.com. */
   url: string;
   /** buy or rent. */
   transaction: string | null;
-  /** Bien'Ici's kind of listing: buy, rent, prestige (a luxury property for sale), lifeAnnuitySale (a life annuity sale, viager: its price is the down payment, the annuity in life_annuity). */
+  /** Bien'ici's kind of listing: buy, rent, prestige (a luxury property for sale), lifeAnnuitySale (a life annuity sale, viager: its price is the down payment, the annuity in life_annuity). */
   ad_type: string | null;
-  /** Bien'Ici's type: flat, house, programme (a new-build programme), parking, terrain, building, office, premises, shop, castle, loft, townhouse, annexe, others. */
+  /** Bien'ici's type: flat, house, programme (a new-build programme), parking, terrain, building, office, premises, shop, castle, loft, townhouse, annexe, others. */
   property_type: string | null;
-  /** Bien'Ici's subtype, when it gives one (unknown on most). */
+  /** Bien'ici's subtype, when it gives one (unknown on most). */
   property_subtype: string | null;
   /** The seller's title for the listing. */
   title: string | null;
-  /** Bien'Ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's page alone gives it. */
+  /** Bien'ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's page alone gives it. */
   generated_title: string | null;
-  /** The seller's text, whole, as Bien'Ici holds it (its line breaks as <br>, a link as a <span>). */
+  /** The seller's text, whole, as Bien'ici holds it (its line breaks as <br>, a link as a <span>). */
   description: string | null;
   /** The seller's own reference for the property. */
   reference: string | null;
@@ -1277,9 +1277,9 @@ export interface BieniciListingsSearchRecord {
   } | null;
   /** A sale's price without the agency's fees, in euros, as the seller gives it. */
   price_without_fees: number | null;
-  /** Bien'Ici's price per m²: price over living_area, in euros; null for a life annuity sale. */
+  /** Bien'ici's price per m²: price over living_area, in euros; null for a life annuity sale. */
   price_per_m2: number | null;
-  /** Bien'Ici's mark of a price that went down. */
+  /** Bien'ici's mark of a price that went down. */
   has_price_dropped: boolean | null;
   /** A new build sold at a reduced VAT rate. */
   has_reduced_vat: boolean | null;
@@ -1323,7 +1323,7 @@ export interface BieniciListingsSearchRecord {
     agency_fee: number | null;
     /** The tenant's share of the inventory of fixtures (état des lieux). */
     inventory_fee: number | null;
-    /** The lease's term, as Bien'Ici gives it. */
+    /** The lease's term, as Bien'ici gives it. */
     lease_term: number | null;
   } | null;
   /** The rooms (pièces); null for a programme (its range in programme). */
@@ -1361,7 +1361,7 @@ export interface BieniciListingsSearchRecord {
   exposure: string | null;
   /** The heating, in French as written: gaz individuel, sol individuel. */
   heating: string | null;
-  /** The optical fibre at the address, Bien'Ici's words: deploye (deployed), en cours de deploiement. */
+  /** The optical fibre at the address, Bien'ici's words: deploye (deployed), en cours de deploiement. */
   fiber: string | null;
   /** The providers of electric vehicle charging points in the building: zeplug. */
   ev_charging_providers: string[];
@@ -1461,10 +1461,10 @@ export interface BieniciListingsSearchRecord {
     postal_code: string | null;
     /** 69, 2A. */
     department_code: string | null;
-    /** Bien'Ici's neighbourhood or city the listing is in. */
+    /** Bien'ici's neighbourhood or city the listing is in. */
     district: {
       id: number | null;
-      /** neighbourhood: a part of a city (Lyon 1er Arrondissement - Bas des Pentes - Presqu'île); town: a town as a whole (Chazay-d'Azergues); city: a city or an arrondissement as a whole (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'Ici knows the postal code alone. Another word or number is a kind Bien'Ici added since 02/12/2026. */
+      /** neighbourhood: a part of a city (Lyon 1er Arrondissement - Bas des Pentes - Presqu'île); town: a town as a whole (Chazay-d'Azergues); city: a city or an arrondissement as a whole (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'ici knows the postal code alone. Another word or number is a kind Bien'ici added since 02/12/2026. */
       kind: string | null;
       /** Lyon 8e Arrondissement - Grand Trou - Moulin à vent - Petite Guille. */
       name: string | null;
@@ -1477,18 +1477,18 @@ export interface BieniciListingsSearchRecord {
     is_address_known: boolean | null;
     latitude: number | null;
     longitude: number | null;
-    /** exact: the coordinates are the property's; disk: the property is within radius_m of them, as the seller chose to blur it; cityOrArrondissement or postalCode: the coordinates are the centre of the city or postal code, all Bien'Ici knows; not-found: Bien'Ici could not place it (no coordinates). */
+    /** exact: the coordinates are the property's; disk: the property is within radius_m of them, as the seller chose to blur it; cityOrArrondissement or postalCode: the coordinates are the centre of the city or postal code, all Bien'ici knows; not-found: Bien'ici could not place it (no coordinates). */
     precision: string | null;
     /** A blurred position's radius, in metres. */
     radius_m: number | null;
     /** The area the property is in: west, south, east, north. */
     bbox: Array<number | null> | null;
-    /** Where the precision comes from, in Bien'Ici's words: accounts (the seller's account), positionPrecision (the position the seller gave), standard. */
+    /** Where the precision comes from, in Bien'ici's words: accounts (the seller's account), positionPrecision (the position the seller gave), standard. */
     precision_origin: string | null;
   };
   /** Every photo, in the listing's order. */
   photos: Array<{
-    /** Bien'Ici's copy. */
+    /** Bien'ici's copy. */
     url: string;
     /** The seller's own file. */
     original_url: string | null;
@@ -1504,19 +1504,19 @@ export interface BieniciListingsSearchRecord {
     /** The tour, in French as written: photos 360, déplacements suivi. */
     type: string | null;
     preview_url: string | null;
-    /** Bien'Ici checked the tour and shows it. */
+    /** Bien'ici checked the tour and shows it. */
     is_accepted: boolean | null;
     is_highlighted: boolean | null;
-    /** Why Bien'Ici could not read it: 403 Forbidden. */
+    /** Why Bien'ici could not read it: 403 Forbidden. */
     error: string | null;
-    /** The tour opens with a Bien'Ici account's id alone, which the page adds to url. */
+    /** The tour opens with a Bien'ici account's id alone, which the page adds to url. */
     requires_account: boolean | null;
   }>;
   /** The seller's documents: a programme's brochure. */
   documents: Array<{
     /** brochure. */
     type: string | null;
-    /** Bien'Ici's copy. */
+    /** Bien'ici's copy. */
     url: string | null;
     /** The seller's own file. */
     source_url: string | null;
@@ -1570,22 +1570,22 @@ export interface BieniciListingsSearchRecord {
     is_on_the_market: boolean | null;
     /** The seller closed the listing. */
     is_closed_by_user: boolean | null;
-    /** Imported from the seller's software, not typed on Bien'Ici. */
+    /** Imported from the seller's software, not typed on Bien'ici. */
     is_auto_imported: boolean | null;
     /** Paid to be put forward (À la une). */
     is_featured: boolean | null;
     /** Paid to stand out in the list. */
     is_highlighted: boolean | null;
-    /** Paid to stand out on Bien'Ici's 3D map. */
+    /** Paid to stand out on Bien'ici's 3D map. */
     is_highlighted_3d: boolean | null;
-    /** Put among a relevance page's listings by Bien'Ici's boost. */
+    /** Put among a relevance page's listings by Bien'ici's boost. */
     is_boosted: boolean | null;
     /** Sold by this agency alone. */
     is_exclusive_mandate: boolean | null;
-    /** Shown on Bien'Ici alone. */
+    /** Shown on Bien'ici alone. */
     is_bienici_exclusive: boolean | null;
   };
-  /** When the listing was put online on Bien'Ici, UTC; null when Bien'Ici does not show it. */
+  /** When the listing was put online on Bien'ici, UTC; null when Bien'ici does not show it. */
   published_at: string | null;
   /** Its last change, UTC. */
   updated_at: string | null;
@@ -1607,12 +1607,12 @@ export interface BieniciListingsSearchRecord {
     } | null;
     /** The seller takes messages (its address is never shown). */
     has_email: boolean | null;
-    /** How Bien'Ici forwards the messages: normal, or the developer's own system. */
+    /** How Bien'ici forwards the messages: normal, or the developer's own system. */
     email_type: string | null;
     /** A professional, not a private owner. */
     is_pro: boolean | null;
     is_agency: boolean | null;
-    /** Bien'Ici's id of the agency: netty-ag694470. */
+    /** Bien'ici's id of the agency: netty-ag694470. */
     agency_id: string | null;
     /** The agency's page on bienici.com. */
     agency_page_url: string | null;
@@ -1626,24 +1626,24 @@ export interface BieniciListingsSearchRecord {
     /** The professional bodies it belongs to: fnaim. */
     affiliations: string[];
     website_url: string | null;
-    /** Calls go through a number of Bien'Ici's that counts them. */
+    /** Calls go through a number of Bien'ici's that counts them. */
     has_call_tracking: boolean | null;
     logo_url: string | null;
     /** Where to book a visit online. */
     meeting_url: string | null;
     /** The seller's id in its software's feed: pietrapolis-lyon-1. */
     customer_id: string | null;
-    /** The seller's accounts at Bien'Ici. */
+    /** The seller's accounts at Bien'ici. */
     account_ids: string[];
   };
-  /** Every id Bien'Ici gives with the listing. */
+  /** Every id Bien'ici gives with the listing. */
   ids: {
     listing_id: string;
     reference: string | null;
     customer_id: string | null;
     agency_id: string | null;
   };
-  /** The call of Bien'Ici's API these values were read from. */
+  /** The call of Bien'ici's API these values were read from. */
   source_url: string;
   /** When they were read, UTC. */
   observed_at: string;
@@ -4644,11 +4644,11 @@ export interface GoogleShoppingProductsSearchRecord {
 /**
  * The options of `lacentrale/listings/check`.
  *
- * Whether a LaCentrale vehicle listing is still online, with its dates.
+ * Whether a La Centrale vehicle listing is still online, with its dates.
  */
 export interface LacentraleListingsCheckOptions {
   /**
-   * A LaCentrale listing reference (E120356577), numeric URL id (69120356577), or public auto/moto/quad/scooter listing URL, as lacentrale/listings/get takes it. Required; no default. Tracking query parameters are ignored.
+   * A La Centrale listing reference (E120356577), numeric URL id (69120356577), or public auto/moto/quad/scooter listing URL, as lacentrale/listings/get takes it. Required; no default. Tracking query parameters are ignored.
    * @example "https://www.lacentrale.fr/auto-occasion-annonce-66104376140.html"
    * @example "B104376140"
    * @example "69120356577"
@@ -4659,17 +4659,17 @@ export interface LacentraleListingsCheckOptions {
 /** A record of `lacentrale/listings/check`. */
 export interface LacentraleListingsCheckRecord {
   object: 'listing_status';
-  /** LaCentrale's reference of the listing (B104376140), the `id` of lacentrale/listings/search and lacentrale/listings/get. */
+  /** La Centrale's reference of the listing (B104376140), the `id` of lacentrale/listings/search and lacentrale/listings/get. */
   listing_id: string;
-  /** The listing's address. For a listing given by its reference or numeric id that LaCentrale no longer holds, the auto address, which serves every vehicle family. */
+  /** The listing's address. For a listing given by its reference or numeric id that La Centrale no longer holds, the auto address, which serves every vehicle family. */
   url: string;
-  /** online: the listing is online. blocked: LaCentrale's own word for a listing it has taken offline and still holds, whether sold, withdrawn by its seller or expired (LaCentrale does not say which); its page says the listing is no longer available. gone: LaCentrale holds nothing under this id, a listing offline for long (two weeks offline are still held, three months are not) or an id that never was. Another word is LaCentrale's own for a state it adds, given as it is, in lower case. */
+  /** online: the listing is online. blocked: La Centrale's own word for a listing it has taken offline and still holds, whether sold, withdrawn by its seller or expired (La Centrale does not say which); its page says the listing is no longer available. gone: La Centrale holds nothing under this id, a listing offline for long (two weeks offline are still held, three months are not) or an id that never was. Another word is La Centrale's own for a state it adds, given as it is, in lower case. */
   status: string;
-  /** The day the listing first went online, as LaCentrale's search gives it. Null for a listing no longer online, and for a listing online that the search does not show yet. */
+  /** The day the listing first went online, as La Centrale's search gives it. Null for a listing no longer online, and for a listing online that the search does not show yet. */
   published_date: string | null;
-  /** When the listing was last updated, UTC, as LaCentrale's search gives it. Null as published_date. */
+  /** When the listing was last updated, UTC, as La Centrale's search gives it. Null as published_date. */
   updated_at: string | null;
-  /** For a blocked listing, the end of its publication as LaCentrale keeps it: the moment it went offline, on the listings checked. Null otherwise. */
+  /** For a blocked listing, the end of its publication as La Centrale keeps it: the moment it went offline, on the listings checked. Null otherwise. */
   publication_ended_at: string | null;
   /** The listing's page on lacentrale.fr. */
   source_url: string;
@@ -4680,11 +4680,11 @@ export interface LacentraleListingsCheckRecord {
 /**
  * The options of `lacentrale/listings/get`.
  *
- * One complete LaCentrale vehicle listing: description, specifications, equipment, photos, history preview, warranties and public seller details.
+ * One complete La Centrale vehicle listing: description, specifications, equipment, photos, history preview, warranties and public seller details.
  */
 export interface LacentraleListingsGetOptions {
   /**
-   * A LaCentrale listing reference (E120356577), numeric URL id (69120356577), or public auto/moto/quad/scooter listing URL. Required; no default. Bare references and numeric ids use the auto route, which also serves motorcycle ids; the returned URL uses the actual vehicle family. Tracking query parameters are ignored.
+   * A La Centrale listing reference (E120356577), numeric URL id (69120356577), or public auto/moto/quad/scooter listing URL. Required; no default. Bare references and numeric ids use the auto route, which also serves motorcycle ids; the returned URL uses the actual vehicle family. Tracking query parameters are ignored.
    * @example "E120356577"
    * @example "69120356577"
    * @example "https://www.lacentrale.fr/moto-occasion-annonce-69120223417.html"
@@ -4695,7 +4695,7 @@ export interface LacentraleListingsGetOptions {
 /** A record of `lacentrale/listings/get`. */
 export interface LacentraleListingsGetRecord {
   object: 'listing';
-  /** LaCentrale reference, such as E120356577; the same id returned by listings/search. */
+  /** La Centrale reference, such as E120356577; the same id returned by listings/search. */
   id: string;
   /** Canonical listing URL. A motorcycle id also works through the auto route; this URL uses its actual family. */
   url: string;
@@ -4712,7 +4712,7 @@ export interface LacentraleListingsGetRecord {
   } | null;
   is_vat_recoverable: boolean | null;
   deal_rating: string | null;
-  /** LaCentrale estimated market value, when supplied; not the asking price. */
+  /** La Centrale estimated market value, when supplied; not the asking price. */
   estimated_value: {
     amount: number;
     currency: 'EUR';
@@ -4746,9 +4746,9 @@ export interface LacentraleListingsGetRecord {
   };
   /** Displayed age in days from priceVariation; can be capped. Not converted into an inferred publication date. */
   age_days: number | null;
-  /** Whether LaCentrale caps the displayed age. */
+  /** Whether La Centrale caps the displayed age. */
   is_age_capped: boolean | null;
-  /** Publication end supplied by LaCentrale. Its 2999 date denotes an open-ended publication. */
+  /** Publication end supplied by La Centrale. Its 2999 date denotes an open-ended publication. */
   publication_ends_at: string | null;
   vehicle: {
     make: string | null;
@@ -4796,7 +4796,7 @@ export interface LacentraleListingsGetRecord {
     year: number | null;
     mileage_km: number | null;
     is_first_hand: boolean | null;
-    /** LaCentrale expected mileage for a comparable vehicle of this age. */
+    /** La Centrale expected mileage for a comparable vehicle of this age. */
     average_mileage_km: number | null;
     mileage_rating: string | null;
     /** Native equipment level code. The page also supplies equipment highlights. */
@@ -4871,7 +4871,7 @@ export interface LacentraleListingsGetRecord {
   packs: Array<string | null>;
   /** Short equipment selection shown prominently on the page. */
   equipment_highlights: Array<string | null>;
-  /** Equipment labels selected by LaCentrale’s AI. Kept separate from the full seller/reference equipment list. */
+  /** Equipment labels selected by La Centrale’s AI. Kept separate from the full seller/reference equipment list. */
   equipment_by_ai: Array<string | null>;
   /** The page’s labelled strengths, such as warranty duration or low mileage. */
   highlights: Array<{
@@ -4911,7 +4911,7 @@ export interface LacentraleListingsGetRecord {
       is_partner: boolean | null;
     } | null;
   };
-  /** Findings shown in LaCentrale’s Autoviza preview; the linked full report is not fetched. */
+  /** Findings shown in La Centrale’s Autoviza preview; the linked full report is not fetched. */
   history: {
     has_report: boolean | null;
     /** Whether the preview reports expert assessments/claims. False is not a guarantee of no past accident. */
@@ -4923,7 +4923,7 @@ export interface LacentraleListingsGetRecord {
     is_imported: boolean | null;
     report_url: string | null;
   };
-  /** Manufacturer maintenance estimates shown by LaCentrale, not a service book or proof of completed work. */
+  /** Manufacturer maintenance estimates shown by La Centrale, not a service book or proof of completed work. */
   maintenance: {
     has_schedule: boolean | null;
     status: string | null;
@@ -5108,7 +5108,7 @@ export interface LacentraleListingsGetRecord {
       day: string | null;
       hours: Array<string | null>;
     }>;
-    /** Seller rating shown on LaCentrale, out of 5, with the total review count. */
+    /** Seller rating shown on La Centrale, out of 5, with the total review count. */
     rating: {
       value: number | null;
       scale: number | null;
@@ -5156,7 +5156,7 @@ export interface LacentraleListingsGetRecord {
 /**
  * The options of `lacentrale/listings/search`.
  *
- * One LaCentrale page: up to 23 vehicles with specifications and public seller phones, for 23 credits per nonempty call even when limit returns fewer records.
+ * One La Centrale page: up to 23 vehicles with specifications and public seller phones, for 23 credits per nonempty call even when limit returns fewer records.
  */
 export interface LacentraleListingsSearchOptions {
   /**
@@ -5172,7 +5172,7 @@ export interface LacentraleListingsSearchOptions {
 /** A record of `lacentrale/listings/search`. */
 export interface LacentraleListingsSearchRecord {
   object: 'listing';
-  /** LaCentrale reference, such as W103592947. */
+  /** La Centrale reference, such as W103592947. */
   id: string;
   /** One-based position across pages: 24 is the first result of page 2. */
   position: number;
@@ -5369,21 +5369,21 @@ export interface LacentraleListingsSearchRecord {
 /**
  * The options of `leboncoin/conversations/list`.
  *
- * A connected Leboncoin account's inbox, page after page: each conversation with its listing, the person on the other side, the last message and its date, and its count of unseen messages.
+ * A connected leboncoin account's inbox, page after page: each conversation with its listing, the person on the other side, the last message and its date, and its count of unseen messages.
  */
 export interface LeboncoinConversationsListOptions {
   /**
-   * Which conversations: `buyer`, those about listings the account wrote to (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes); `all`, both.
+   * Which conversations: `buyer`, those about listings the account wrote to (leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes); `all`, both.
    * @default "all"
    */
   role?: 'all' | 'buyer' | 'seller';
   /**
-   * Only the conversations with messages the account has not seen (Leboncoin's Non lus tab).
+   * Only the conversations with messages the account has not seen (leboncoin's Non lus tab).
    * @default false
    */
   unread?: boolean;
   /**
-   * The connected Leboncoin account whose inbox to read (GET /v2/accounts). Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+   * The connected leboncoin account whose inbox to read (GET /v2/accounts). Left out, the platform takes the first of your leboncoin accounts with a free slot.
    * @example "acc_7Hq2Kd9mX4pL"
    */
   account?: string;
@@ -5394,7 +5394,7 @@ export interface LeboncoinConversationsListOptions {
 /** A record of `leboncoin/conversations/list`. */
 export interface LeboncoinConversationsListRecord {
   object: 'conversation';
-  /** The conversation's id on Leboncoin: leboncoin/messages/list reads its messages. */
+  /** The conversation's id on leboncoin: leboncoin/messages/list reads its messages. */
   id: string;
   /** Its rank in the inbox, across pages (51 is the first of page 2); a filter leaves gaps. */
   position: number;
@@ -5407,9 +5407,9 @@ export interface LeboncoinConversationsListRecord {
     /** leboncoin/listings/get reads it whole. */
     id?: string | null;
     title?: string | null;
-    /** As Leboncoin says it: active, deleted (no longer online). */
+    /** As leboncoin says it: active, deleted (no longer online). */
     status?: string | null;
-    /** Leboncoin's category number: 2 for cars, 9 for flats and houses for sale. */
+    /** leboncoin's category number: 2 for cars, 9 for flats and houses for sale. */
     category_id?: string | null;
     photo_url?: string | null;
     /** Its seller's id: the account's own when `role` is seller. */
@@ -5420,7 +5420,7 @@ export interface LeboncoinConversationsListRecord {
   /** The person on the other side: the seller when the account buys, the buyer when it sells. */
   other: {
     id?: string | null;
-    /** As Leboncoin shows it: a pseudonym, or a pro store name (RENAULT ETAMPES). */
+    /** As leboncoin shows it: a pseudonym, or a pro store name (RENAULT ETAMPES). */
     name?: string | null;
   } | null;
   last_message: {
@@ -5456,19 +5456,19 @@ export interface LeboncoinListingsCheckOptions {
 /** A record of `leboncoin/listings/check`. */
 export interface LeboncoinListingsCheckRecord {
   object: 'listing_status';
-  /** Leboncoin's listing id. */
+  /** leboncoin's listing id. */
   listing_id: string;
-  /** The listing's address. Null for a listing gone that was given by its id alone: the id does not say its category, and Leboncoin no longer does. */
+  /** The listing's address. Null for a listing gone that was given by its id alone: the id does not say its category, and leboncoin no longer does. */
   url: string | null;
-  /** active: online, shown in searches. paused: its seller paused it; its page still shows it, searches no longer do. gone: no longer online, whether it expired, was deleted by its seller or by Leboncoin, was sold, or never existed: Leboncoin answers all of these the same way, so no one can tell them apart. Another word is Leboncoin's own for a state it adds, given as it is. */
+  /** active: online, shown in searches. paused: its seller paused it; its page still shows it, searches no longer do. gone: no longer online, whether it expired, was deleted by its seller or by leboncoin, was sold, or never existed: leboncoin answers all of these the same way, so no one can tell them apart. Another word is leboncoin's own for a state it adds, given as it is. */
   status: string;
-  /** Leboncoin's HTTP status for the listing, 200 when it is online, 410 when it is gone. */
+  /** leboncoin's HTTP status for the listing, 200 when it is online, 410 when it is gone. */
   status_code: number;
   /** When the listing was first published, UTC. Null when it is gone. */
   published_at: string | null;
   /** When it last went back to the top of the searches (a renewal, an edit, a paid option), UTC. */
   republished_at: string | null;
-  /** When Leboncoin will take it offline unless renewed, UTC, when Leboncoin says so (some listings only). */
+  /** When leboncoin will take it offline unless renewed, UTC, when leboncoin says so (some listings only). */
   expires_at: string | null;
   /** The page or address these values were read from. */
   source_url: string;
@@ -5494,9 +5494,9 @@ export interface LeboncoinListingsGetOptions {
 export interface LeboncoinListingsGetRecord {
   /** The kind of record: a listing, whichever site it comes from. */
   object: 'listing';
-  /** Leboncoin's listing id; repeated in ids.listing_id. */
+  /** leboncoin's listing id; repeated in ids.listing_id. */
   id: string;
-  /** The listing has Leboncoin's "À la une" option (paid): searches show it with that badge, and at their top when sorted by date. */
+  /** The listing has leboncoin's "À la une" option (paid): searches show it with that badge, and at their top when sorted by date. */
   featured: boolean;
   /** The listing on leboncoin.fr. */
   url: string;
@@ -5504,14 +5504,14 @@ export interface LeboncoinListingsGetRecord {
   /** The seller's text, as written (line breaks kept). */
   description: string | null;
   category: {
-    /** Leboncoin's category id: 2 cars, 9 property sales, 10 rentals... */
+    /** leboncoin's category id: 2 cars, 9 property sales, 10 rentals... */
     id: string;
-    /** As Leboncoin names it, in French. */
+    /** As leboncoin names it, in French. */
     name: string;
   };
   /** An offer (selling, renting, hiring) or a demand (looking for). */
   ad_type: 'offer' | 'demand';
-  /** Leboncoin's status of the listing: active on a search page. */
+  /** leboncoin's status of the listing: active on a search page. */
   status: string;
   /** The price the listing shows; null when it shows none (jobs, gifts). */
   price: {
@@ -5519,7 +5519,7 @@ export interface LeboncoinListingsGetRecord {
     /** ISO 4217. */
     currency: 'EUR';
   } | null;
-  /** What Leboncoin adds for a buyer who pays on the site (its buyer protection); null when it does not apply. */
+  /** What leboncoin adds for a buyer who pays on the site (its buyer protection); null when it does not apply. */
   buyer_fee: {
     amount: number;
     /** ISO 4217. */
@@ -5527,7 +5527,7 @@ export interface LeboncoinListingsGetRecord {
   } | null;
   /** The ways the seller ships, each with its price; empty when the listing is hand to hand only. */
   shipping: Array<{
-    /** Leboncoin's name of the carrier or service: mondial_relay, shop2shop, colissimo, custom_shipping... */
+    /** leboncoin's name of the carrier or service: mondial_relay, shop2shop, colissimo, custom_shipping... */
     type: string | null;
     /** The price the listing shows; null when it shows none (jobs, gifts). */
     price: {
@@ -5535,7 +5535,7 @@ export interface LeboncoinListingsGetRecord {
       /** ISO 4217. */
       currency: 'EUR';
     } | null;
-    /** The price before Leboncoin's discount, when it shows one. */
+    /** The price before leboncoin's discount, when it shows one. */
     base_price: {
       amount: number;
       /** ISO 4217. */
@@ -5546,13 +5546,13 @@ export interface LeboncoinListingsGetRecord {
   published_at: string;
   /** The date the listing shows and "Plus récentes" sorts by, UTC: its first publication, or the last time it was put back on top (an option, an edit). */
   republished_at: string;
-  /** When the listing goes offline unless renewed, UTC; null when Leboncoin does not say. */
+  /** When the listing goes offline unless renewed, UTC; null when leboncoin does not say. */
   expires_at: string | null;
   /** The listing shows a "Voir le numéro" button: leboncoin/phones/get reads its number. */
   has_phone: boolean;
-  /** Leboncoin's own flag for a listing pushed by an option. */
+  /** leboncoin's own flag for a listing pushed by an option. */
   is_boosted: boolean;
-  /** The options the seller paid for, under Leboncoin's own names: urgent (the Urgent badge), photosup (more photos), booster and continuous_top_ads (put back on top), gallery, sub_toplist, highlight; has_option when any is on. */
+  /** The options the seller paid for, under leboncoin's own names: urgent (the Urgent badge), photosup (more photos), booster and continuous_top_ads (put back on top), gallery, sub_toplist, highlight; has_option when any is on. */
   paid_options: {
     urgent: boolean;
     gallery: boolean;
@@ -5563,10 +5563,10 @@ export interface LeboncoinListingsGetRecord {
     booster: boolean;
     has_option: boolean;
   };
-  /** Every photo, in the listing's order, at the largest size Leboncoin serves. */
+  /** Every photo, in the listing's order, at the largest size leboncoin serves. */
   photos: Array<{
     url: string;
-    /** Leboncoin's own reading of the photo as a floor plan (property listings). */
+    /** leboncoin's own reading of the photo as a floor plan (property listings). */
     is_floor_plan: boolean;
   }>;
   photo_count: number;
@@ -5583,13 +5583,13 @@ export interface LeboncoinListingsGetRecord {
     /** The part of the city, when the seller gave an address: Golfe Juan in Vallauris. */
     district: string | null;
     department: {
-      /** Leboncoin's id: the department's number (13, 2A), or its own for a region. */
+      /** leboncoin's id: the department's number (13, 2A), or its own for a region. */
       id: string;
       name: string | null;
     } | null;
-    /** The region as Leboncoin files it (its former regions: Aquitaine, Rhône-Alpes). */
+    /** The region as leboncoin files it (its former regions: Aquitaine, Rhône-Alpes). */
     region: {
-      /** Leboncoin's id: the department's number (13, 2A), or its own for a region. */
+      /** leboncoin's id: the department's number (13, 2A), or its own for a region. */
       id: string;
       name: string | null;
     } | null;
@@ -5597,29 +5597,29 @@ export interface LeboncoinListingsGetRecord {
     country_code: string | null;
     latitude: number | null;
     longitude: number | null;
-    /** What the point stands for, as Leboncoin says; null when it does not say. */
+    /** What the point stands for, as leboncoin says; null when it does not say. */
     precision: 'street_number' | 'street' | 'district' | 'city' | null;
     /** The seller gave an address; otherwise only a city, and the point stands for the city. */
     from_address: boolean;
   };
   seller: {
     type: 'private' | 'pro';
-    /** Leboncoin's user id. */
+    /** leboncoin's user id. */
     id: string | null;
     /** The seller's name as the listing shows it: a pseudonym, or the shop's name. */
     name: string | null;
-    /** The seller's store on Leboncoin (private sellers have one too). */
+    /** The seller's store on leboncoin (private sellers have one too). */
     store_id: string | null;
     /** French company number, professional sellers who gave it. */
     siren: string | null;
-    /** Leboncoin's id of a professional seller's sector. */
+    /** leboncoin's id of a professional seller's sector. */
     activity_sector: string | null;
     /** The seller refuses canvassing. */
     no_salesmen: boolean;
     /** A professional's page of fees (estate agents' scales). */
     fees_url: string | null;
   };
-  /** Every attribute Leboncoin gives the listing, in its order and under its own key: the ones the page shows (brand, mileage, rooms, energy rating...), with their French labels, and the others (the seller's rating_score and rating_count, the car's price positioning...). Nothing a category adds is lost. */
+  /** Every attribute leboncoin gives the listing, in its order and under its own key: the ones the page shows (brand, mileage, rooms, energy rating...), with their French labels, and the others (the seller's rating_score and rating_count, the car's price positioning...). Nothing a category adds is lost. */
   attributes: Array<{
     key: string;
     /** The French label the page shows, null for one it does not show. */
@@ -5651,13 +5651,13 @@ export interface LeboncoinListingsGetRecord {
       } | null;
     }>;
   } | null;
-  /** Every id Leboncoin gives with the listing. */
+  /** Every id leboncoin gives with the listing. */
   ids: {
     listing_id: string;
     user_id: string | null;
     store_id: string | null;
   };
-  /** How many people saved the listing to their favorites, as Leboncoin counts them; given by a listing read alone, never by a search. */
+  /** How many people saved the listing to their favorites, as leboncoin counts them; given by a listing read alone, never by a search. */
   favorites: number | null;
   /** The listing's page on leboncoin.fr these values were read from. */
   source_url: string;
@@ -5672,13 +5672,13 @@ export interface LeboncoinListingsGetRecord {
  */
 export interface LeboncoinListingsSearchOptions {
   /**
-   * A leboncoin.fr search, exactly as the browser shows it once the search is set up (category, place, filters, keywords, sort), its `page` the page to start at (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc ("Plus récentes"). Every filter of the site is read; a parameter Leboncoin does not filter on is refused, never ignored.
+   * A leboncoin.fr search, exactly as the browser shows it once the search is set up (category, place, filters, keywords, sort), its `page` the page to start at (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not filter on is refused, never ignored.
    * @example "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc"
    * @example "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max"
    * @example "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1"
    */
   url: string;
-  /** Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was given with (otherwise `invalid_cursor`). Leave it out to start at the URL's page. It goes on where the previous page ended, as Leboncoin's own next page does: a page reached by its URL alone is read as a link to it shows it, and Leboncoin may skip the listings that the featured copies of the page before pushed down. */
+  /** Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was given with (otherwise `invalid_cursor`). Leave it out to start at the URL's page. It goes on where the previous page ended, as leboncoin's own next page does: a page reached by its URL alone is read as a link to it shows it, and leboncoin may skip the listings that the featured copies of the page before pushed down. */
   cursor?: string;
 }
 
@@ -5686,11 +5686,11 @@ export interface LeboncoinListingsSearchOptions {
 export interface LeboncoinListingsSearchRecord {
   /** The kind of record: a listing, whichever site it comes from. */
   object: 'listing';
-  /** Leboncoin's listing id; repeated in ids.listing_id. */
+  /** leboncoin's listing id; repeated in ids.listing_id. */
   id: string;
   /** Its place among the cards the search shows, across pages (35 a page): 36 is the first of page 2. A featured copy has a place of its own, as on the page. */
   position: number;
-  /** Shown with Leboncoin's "À la une" badge at this place (a paid option). Sorted by date, Leboncoin also puts such listings at the top of the page: the same listing then comes twice, featured at the top and in its own place by date, as the page shows it. */
+  /** Shown with leboncoin's "À la une" badge at this place (a paid option). Sorted by date, leboncoin also puts such listings at the top of the page: the same listing then comes twice, featured at the top and in its own place by date, as the page shows it. */
   featured: boolean;
   /** The listing on leboncoin.fr. */
   url: string;
@@ -5698,14 +5698,14 @@ export interface LeboncoinListingsSearchRecord {
   /** The seller's text, as written (line breaks kept). */
   description: string | null;
   category: {
-    /** Leboncoin's category id: 2 cars, 9 property sales, 10 rentals... */
+    /** leboncoin's category id: 2 cars, 9 property sales, 10 rentals... */
     id: string;
-    /** As Leboncoin names it, in French. */
+    /** As leboncoin names it, in French. */
     name: string;
   };
   /** An offer (selling, renting, hiring) or a demand (looking for). */
   ad_type: 'offer' | 'demand';
-  /** Leboncoin's status of the listing: active on a search page. */
+  /** leboncoin's status of the listing: active on a search page. */
   status: string;
   /** The price the listing shows; null when it shows none (jobs, gifts). */
   price: {
@@ -5713,7 +5713,7 @@ export interface LeboncoinListingsSearchRecord {
     /** ISO 4217. */
     currency: 'EUR';
   } | null;
-  /** What Leboncoin adds for a buyer who pays on the site (its buyer protection); null when it does not apply. */
+  /** What leboncoin adds for a buyer who pays on the site (its buyer protection); null when it does not apply. */
   buyer_fee: {
     amount: number;
     /** ISO 4217. */
@@ -5721,7 +5721,7 @@ export interface LeboncoinListingsSearchRecord {
   } | null;
   /** The ways the seller ships, each with its price; empty when the listing is hand to hand only. */
   shipping: Array<{
-    /** Leboncoin's name of the carrier or service: mondial_relay, shop2shop, colissimo, custom_shipping... */
+    /** leboncoin's name of the carrier or service: mondial_relay, shop2shop, colissimo, custom_shipping... */
     type: string | null;
     /** The price the listing shows; null when it shows none (jobs, gifts). */
     price: {
@@ -5729,7 +5729,7 @@ export interface LeboncoinListingsSearchRecord {
       /** ISO 4217. */
       currency: 'EUR';
     } | null;
-    /** The price before Leboncoin's discount, when it shows one. */
+    /** The price before leboncoin's discount, when it shows one. */
     base_price: {
       amount: number;
       /** ISO 4217. */
@@ -5740,13 +5740,13 @@ export interface LeboncoinListingsSearchRecord {
   published_at: string;
   /** The date the listing shows and "Plus récentes" sorts by, UTC: its first publication, or the last time it was put back on top (an option, an edit). */
   republished_at: string;
-  /** When the listing goes offline unless renewed, UTC; null when Leboncoin does not say. */
+  /** When the listing goes offline unless renewed, UTC; null when leboncoin does not say. */
   expires_at: string | null;
   /** The listing shows a "Voir le numéro" button: leboncoin/phones/get reads its number. */
   has_phone: boolean;
-  /** Leboncoin's own flag for a listing pushed by an option. */
+  /** leboncoin's own flag for a listing pushed by an option. */
   is_boosted: boolean;
-  /** The options the seller paid for, under Leboncoin's own names: urgent (the Urgent badge), photosup (more photos), booster and continuous_top_ads (put back on top), gallery, sub_toplist, highlight; has_option when any is on. */
+  /** The options the seller paid for, under leboncoin's own names: urgent (the Urgent badge), photosup (more photos), booster and continuous_top_ads (put back on top), gallery, sub_toplist, highlight; has_option when any is on. */
   paid_options: {
     urgent: boolean;
     gallery: boolean;
@@ -5757,10 +5757,10 @@ export interface LeboncoinListingsSearchRecord {
     booster: boolean;
     has_option: boolean;
   };
-  /** Every photo, in the listing's order, at the largest size Leboncoin serves. */
+  /** Every photo, in the listing's order, at the largest size leboncoin serves. */
   photos: Array<{
     url: string;
-    /** Leboncoin's own reading of the photo as a floor plan (property listings). */
+    /** leboncoin's own reading of the photo as a floor plan (property listings). */
     is_floor_plan: boolean;
   }>;
   photo_count: number;
@@ -5777,13 +5777,13 @@ export interface LeboncoinListingsSearchRecord {
     /** The part of the city, when the seller gave an address: Golfe Juan in Vallauris. */
     district: string | null;
     department: {
-      /** Leboncoin's id: the department's number (13, 2A), or its own for a region. */
+      /** leboncoin's id: the department's number (13, 2A), or its own for a region. */
       id: string;
       name: string | null;
     } | null;
-    /** The region as Leboncoin files it (its former regions: Aquitaine, Rhône-Alpes). */
+    /** The region as leboncoin files it (its former regions: Aquitaine, Rhône-Alpes). */
     region: {
-      /** Leboncoin's id: the department's number (13, 2A), or its own for a region. */
+      /** leboncoin's id: the department's number (13, 2A), or its own for a region. */
       id: string;
       name: string | null;
     } | null;
@@ -5791,29 +5791,29 @@ export interface LeboncoinListingsSearchRecord {
     country_code: string | null;
     latitude: number | null;
     longitude: number | null;
-    /** What the point stands for, as Leboncoin says; null when it does not say. */
+    /** What the point stands for, as leboncoin says; null when it does not say. */
     precision: 'street_number' | 'street' | 'district' | 'city' | null;
     /** The seller gave an address; otherwise only a city, and the point stands for the city. */
     from_address: boolean;
   };
   seller: {
     type: 'private' | 'pro';
-    /** Leboncoin's user id. */
+    /** leboncoin's user id. */
     id: string | null;
     /** The seller's name as the listing shows it: a pseudonym, or the shop's name. */
     name: string | null;
-    /** The seller's store on Leboncoin (private sellers have one too). */
+    /** The seller's store on leboncoin (private sellers have one too). */
     store_id: string | null;
     /** French company number, professional sellers who gave it. */
     siren: string | null;
-    /** Leboncoin's id of a professional seller's sector. */
+    /** leboncoin's id of a professional seller's sector. */
     activity_sector: string | null;
     /** The seller refuses canvassing. */
     no_salesmen: boolean;
     /** A professional's page of fees (estate agents' scales). */
     fees_url: string | null;
   };
-  /** Every attribute Leboncoin gives the listing, in its order and under its own key: the ones the page shows (brand, mileage, rooms, energy rating...), with their French labels, and the others (the seller's rating_score and rating_count, the car's price positioning...). Nothing a category adds is lost. */
+  /** Every attribute leboncoin gives the listing, in its order and under its own key: the ones the page shows (brand, mileage, rooms, energy rating...), with their French labels, and the others (the seller's rating_score and rating_count, the car's price positioning...). Nothing a category adds is lost. */
   attributes: Array<{
     key: string;
     /** The French label the page shows, null for one it does not show. */
@@ -5845,7 +5845,7 @@ export interface LeboncoinListingsSearchRecord {
       } | null;
     }>;
   } | null;
-  /** Every id Leboncoin gives with the listing. */
+  /** Every id leboncoin gives with the listing. */
   ids: {
     listing_id: string;
     user_id: string | null;
@@ -5860,7 +5860,7 @@ export interface LeboncoinListingsSearchRecord {
 /**
  * The options of `leboncoin/messages/list`.
  *
- * The messages of one of a connected Leboncoin account's conversations, oldest first, page after page: who wrote, what, when, whether each side has read it, and Leboncoin's ready-made messages told apart.
+ * The messages of one of a connected leboncoin account's conversations, oldest first, page after page: who wrote, what, when, whether each side has read it, and leboncoin's ready-made messages told apart.
  */
 export interface LeboncoinMessagesListOptions {
   /**
@@ -5870,7 +5870,7 @@ export interface LeboncoinMessagesListOptions {
    */
   conversation: string;
   /**
-   * The connected Leboncoin account the conversation is in (GET /v2/accounts). Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+   * The connected leboncoin account the conversation is in (GET /v2/accounts). Left out, the platform takes the first of your leboncoin accounts with a free slot.
    * @example "acc_7Hq2Kd9mX4pL"
    */
   account?: string;
@@ -5881,7 +5881,7 @@ export interface LeboncoinMessagesListOptions {
 /** A record of `leboncoin/messages/list`. */
 export interface LeboncoinMessagesListRecord {
   object: 'message';
-  /** The message's id on Leboncoin. */
+  /** The message's id on leboncoin. */
   id: string;
   /** Its rank from the first message written: 1 opened the conversation. */
   position: number;
@@ -5889,11 +5889,11 @@ export interface LeboncoinMessagesListRecord {
   conversation_id: string;
   /** As written, a ready-made message as its writer left it. */
   text: string | null;
-  /** text, or template: one of the ready-made messages Leboncoin offers. */
+  /** text, or template: one of the ready-made messages leboncoin offers. */
   kind: string | null;
   /** A ready-made message: which one, and whether its writer changed its words. */
   template: {
-    /** Leboncoin's name for it: vehicles_availability (is the car still available?), consumergoods_availability, seller_availability_1 (a seller's answer). */
+    /** leboncoin's name for it: vehicles_availability (is the car still available?), consumergoods_availability, seller_availability_1 (a seller's answer). */
     id?: string | null;
     /** Whether its writer changed its words before sending it. */
     modified?: boolean | null;
@@ -5905,7 +5905,7 @@ export interface LeboncoinMessagesListRecord {
   read: boolean | null;
   /** Whether the person on the other side has read the account's messages up to this one. */
   read_by_other: boolean | null;
-  /** Its photos and files, as Leboncoin gives them. */
+  /** Its photos and files, as leboncoin gives them. */
   attachments: Array<Record<string, unknown>>;
   /** The conversation on leboncoin.fr. */
   source_url: string;
@@ -5915,7 +5915,7 @@ export interface LeboncoinMessagesListRecord {
 /**
  * The options of `leboncoin/messages/send`.
  *
- * Sends a reply with a connected Leboncoin account in one of its conversations, as its messages page does, and answers the message as Leboncoin keeps it.
+ * Sends a reply with a connected leboncoin account in one of its conversations, as its messages page does, and answers the message as leboncoin keeps it.
  */
 export interface LeboncoinMessagesSendOptions {
   /**
@@ -5930,7 +5930,7 @@ export interface LeboncoinMessagesSendOptions {
    */
   text: string;
   /**
-   * The connected Leboncoin account that writes, the conversation's own (GET /v2/accounts). Left out, the platform takes the first of your Leboncoin accounts with a message left today and a free slot.
+   * The connected leboncoin account that writes, the conversation's own (GET /v2/accounts). Left out, the platform takes the first of your leboncoin accounts with a message left today and a free slot.
    * @example "acc_7Hq2Kd9mX4pL"
    */
   account?: string;
@@ -5939,19 +5939,19 @@ export interface LeboncoinMessagesSendOptions {
 /** A record of `leboncoin/messages/send`. */
 export interface LeboncoinMessagesSendRecord {
   object: 'message';
-  /** The message's id on Leboncoin. */
+  /** The message's id on leboncoin. */
   id: string;
   /** 1: the message just sent. */
   position: number;
   /** The conversation's id, as conversations/list's `id`. */
   conversation_id: string;
-  /** As Leboncoin keeps it. */
+  /** As leboncoin keeps it. */
   text: string | null;
-  /** text, or template: one of the ready-made messages Leboncoin offers. */
+  /** text, or template: one of the ready-made messages leboncoin offers. */
   kind: string | null;
   /** A ready-made message: which one, and whether its writer changed its words. */
   template: {
-    /** Leboncoin's name for it: vehicles_availability (is the car still available?), consumergoods_availability, seller_availability_1 (a seller's answer). */
+    /** leboncoin's name for it: vehicles_availability (is the car still available?), consumergoods_availability, seller_availability_1 (a seller's answer). */
     id?: string | null;
     /** Whether its writer changed its words before sending it. */
     modified?: boolean | null;
@@ -5963,7 +5963,7 @@ export interface LeboncoinMessagesSendRecord {
   read: boolean | null;
   /** Whether the person on the other side has read the account's messages up to this one. */
   read_by_other: boolean | null;
-  /** Its photos and files, as Leboncoin gives them. */
+  /** Its photos and files, as leboncoin gives them. */
   attachments: Array<Record<string, unknown>>;
   /** The conversation on leboncoin.fr. */
   source_url: string;
@@ -5973,7 +5973,7 @@ export interface LeboncoinMessagesSendRecord {
 /**
  * The options of `leboncoin/phones/get`.
  *
- * The phone number a seller shows on one leboncoin.fr listing, read with a connected Leboncoin account.
+ * The phone number a seller shows on one leboncoin.fr listing, read with a connected leboncoin account.
  */
 export interface LeboncoinPhonesGetOptions {
   /**
@@ -5982,23 +5982,23 @@ export interface LeboncoinPhonesGetOptions {
    * @example "https://www.leboncoin.fr/ad/locations/3000000001"
    */
   listing: string;
-  /** The connected Leboncoin account to read with (GET /v2/accounts). Left out, the platform takes the first of your Leboncoin accounts with a free slot. */
+  /** The connected leboncoin account to read with (GET /v2/accounts). Left out, the platform takes the first of your leboncoin accounts with a free slot. */
   account?: string;
 }
 
 /** A record of `leboncoin/phones/get`. */
 export interface LeboncoinPhonesGetRecord {
   object: 'phone';
-  /** Leboncoin's listing id. */
+  /** leboncoin's listing id. */
   listing_id: string;
   /** The listing's address when it was given as a URL; null for an id alone (it does not say the category). */
   listing_url: string | null;
   phone: {
-    /** found; none when Leboncoin gave no number: the listing has no "Voir le numéro" button (a seller who does not want calls shows none, `has_phone` false), or it is no longer online. Leboncoin answers both the same way; whether a listing is still online is leboncoin/listings/check's question. */
+    /** found; none when leboncoin gave no number: the listing has no "Voir le numéro" button (a seller who does not want calls shows none, `has_phone` false), or it is no longer online. leboncoin answers both the same way; whether a listing is still online is leboncoin/listings/check's question. */
     status: 'found' | 'none';
     /** The seller's own number, E.164 (+33...). */
     number: string | null;
-    /** The relay number Leboncoin shows instead when the seller has call tracking (a call to it reaches the seller and is counted for them), E.164; null when the listing shows the seller's own number. */
+    /** The relay number leboncoin shows instead when the seller has call tracking (a call to it reaches the seller and is counted for them), E.164; null when the listing shows the seller's own number. */
     tracking_number: string | null;
     is_mobile: boolean | null;
   };
@@ -8981,16 +8981,16 @@ export interface StackoverflowQuestionsSearchRecord {
 /**
  * The options of `tripadvisor/reviews/list`.
  *
- * One page of a TripAdvisor place's reviews (a hotel, a restaurant, an attraction, a tour), 20 at most, each with its rating out of 5, title, text, the visit, the kind of traveler, sub-ratings, tips, photos, the reviewer and the owner's response.
+ * One page of a Tripadvisor place's reviews (a hotel, a restaurant, an attraction, a tour), 20 at most, each with its rating out of 5, title, text, the visit, the kind of traveler, sub-ratings, tips, photos, the reviewer and the owner's response.
  */
 export interface TripadvisorReviewsListOptions {
   /**
-   * The place: its page on TripAdvisor, from any of its sites (a hotel's, a restaurant's, an attraction's, a tour's, or one of its reviews' pages: the address holds -d<number>-), or that number alone (119768). A city's page has none and is refused.
+   * The place: its page on Tripadvisor, from any of its sites (a hotel's, a restaurant's, an attraction's, a tour's, or one of its reviews' pages: the address holds -d<number>-), or that number alone (119768). A city's page has none and is refused.
    * @example "https://www.tripadvisor.com/Hotel_Review-g60750-d119768-Reviews-Doubletree_By_Hilton_Hotel_San_Diego_Del_Mar-San_Diego_California.html"
    */
   place: string;
   /**
-   * The order the list offers: newest written first; detailed (TripAdvisor's mix of recency and how much a review says); most_insightful, offered on tours and tickets (elsewhere TripAdvisor answers in the newest order).
+   * The order the list offers: newest written first; detailed (Tripadvisor's mix of recency and how much a review says); most_insightful, offered on tours and tickets (elsewhere Tripadvisor answers in the newest order).
    * @default "newest"
    */
   sort?: 'newest' | 'detailed' | 'most_insightful';
@@ -9007,7 +9007,7 @@ export interface TripadvisorReviewsListOptions {
    */
   months?: number[];
   /**
-   * The reviews in one language only, as the list's Read reviews in: those written in it and TripAdvisor's machine translations into it (`translation` says which). Its code: en, fr, es, he, zh-CN... All when not set; then a review comes in English when TripAdvisor has a translation of it, else as written.
+   * The reviews in one language only, as the list's Read reviews in: those written in it and Tripadvisor's machine translations into it (`translation` says which). Its code: en, fr, es, he, zh-CN... All when not set; then a review comes in English when Tripadvisor has a translation of it, else as written.
    * @example "es"
    */
   language?: string;
@@ -9017,12 +9017,12 @@ export interface TripadvisorReviewsListOptions {
    */
   query?: string;
   /**
-   * Only the reviews TripAdvisor marks with a traveler safety alert.
+   * Only the reviews Tripadvisor marks with a traveler safety alert.
    * @default false
    */
   safety_alerts_only?: boolean;
   /**
-   * TripAdvisor's locale for the visit (en-US, fr-FR...); the reviews' language is `language`'s.
+   * Tripadvisor's locale for the visit (en-US, fr-FR...); the reviews' language is `language`'s.
    * @default "en-US"
    * @example "en-US"
    */
@@ -9034,7 +9034,7 @@ export interface TripadvisorReviewsListOptions {
 /** A record of `tripadvisor/reviews/list`. */
 export interface TripadvisorReviewsListRecord {
   object: 'review';
-  /** The review's id on TripAdvisor. */
+  /** The review's id on Tripadvisor. */
   id: string;
   /** Its rank in the list, across pages. */
   position: number;
@@ -9060,12 +9060,12 @@ export interface TripadvisorReviewsListRecord {
     /** machine or human. */
     type?: string | null;
     original_language?: string | null;
-    /** The machine translation's provider, as TripAdvisor names it: PHRASE... */
+    /** The machine translation's provider, as Tripadvisor names it: PHRASE... */
     provider?: string | null;
   } | null;
   /** When it was written, UTC. */
   created_at: string | null;
-  /** When they stayed or visited, as TripAdvisor gives it: a month. */
+  /** When they stayed or visited, as Tripadvisor gives it: a month. */
   visit: {
     year?: number | null;
     month?: number | null;
@@ -9077,7 +9077,7 @@ export interface TripadvisorReviewsListRecord {
     label?: string | null;
     rating?: number | null;
   }>;
-  /** The reviewer's tips, as given (TripAdvisor sometimes gives one twice). */
+  /** The reviewer's tips, as given (Tripadvisor sometimes gives one twice). */
   tips: string[];
   /** Every photo of the review, at its full size. */
   photos: Array<{
@@ -9093,7 +9093,7 @@ export interface TripadvisorReviewsListRecord {
   helpful_votes: number;
   /** The review the owner pinned: second on page 1 of a list without filters. */
   pinned: boolean;
-  /** Whether TripAdvisor marks it with a traveler safety alert. */
+  /** Whether Tripadvisor marks it with a traveler safety alert. */
   safety_alert: boolean;
   /** When it was collected with a business (DoubleTree by Hilton...). */
   partner: {
@@ -9107,14 +9107,14 @@ export interface TripadvisorReviewsListRecord {
     profile_url?: string | null;
     photo_url?: string | null;
     verified?: boolean;
-    /** Their contributions on TripAdvisor, reviews and photos. */
+    /** Their contributions on Tripadvisor, reviews and photos. */
     contributions?: number | null;
     /** The helpful votes they received. */
     helpful_votes?: number | null;
     hometown?: {
-      /** As TripAdvisor names it, or as the reviewer wrote it. */
+      /** As Tripadvisor names it, or as the reviewer wrote it. */
       name?: string | null;
-      /** TripAdvisor's id for it, when it knows the place. */
+      /** Tripadvisor's id for it, when it knows the place. */
       location_id?: string | null;
     } | null;
   } | null;
@@ -9135,7 +9135,7 @@ export interface TripadvisorReviewsListRecord {
   } | null;
   /** The review's own page. */
   url: string | null;
-  /** The place's page on TripAdvisor. */
+  /** The place's page on Tripadvisor. */
   source_url: string;
   /** When it was read, UTC. */
   observed_at: string;
@@ -12438,7 +12438,7 @@ export interface AirbnbSource {
 /** `bienici/listings/...` */
 export interface BieniciListingsResource {
   /**
-   * One Bien'Ici listing, whole, with its seller's contact (name, phone, address, RCS).
+   * One Bien'ici listing, whole, with its seller's contact (name, phone, address, RCS).
    *
    * Runs `bienici/listings/get`: one call, at the operation's price; it answers one record.
    * The contract: https://api.lobstr.io/v2/catalog/bienici/listings/get
@@ -12447,7 +12447,7 @@ export interface BieniciListingsResource {
     (options: BieniciListingsGetOptions, params?: SingleRunParams): Promise<Run<BieniciListingsGetRecord>>;
   };
   /**
-   * One page of a Bien'Ici search, up to 24 listings to buy or to rent in France, with every field Bien'Ici gives.
+   * One page of a Bien'ici search, up to 24 listings to buy or to rent in France, with every field Bien'ici gives.
    *
    * Runs `bienici/listings/search`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/bienici/listings/search
@@ -12753,7 +12753,7 @@ export interface GoogleShoppingSource {
 /** `lacentrale/listings/...` */
 export interface LacentraleListingsResource {
   /**
-   * Whether a LaCentrale vehicle listing is still online, with its dates.
+   * Whether a La Centrale vehicle listing is still online, with its dates.
    *
    * Runs `lacentrale/listings/check`: one call, at the operation's price; it answers one record.
    * The contract: https://api.lobstr.io/v2/catalog/lacentrale/listings/check
@@ -12762,7 +12762,7 @@ export interface LacentraleListingsResource {
     (options: LacentraleListingsCheckOptions, params?: SingleRunParams): Promise<Run<LacentraleListingsCheckRecord>>;
   };
   /**
-   * One complete LaCentrale vehicle listing: description, specifications, equipment, photos, history preview, warranties and public seller details.
+   * One complete La Centrale vehicle listing: description, specifications, equipment, photos, history preview, warranties and public seller details.
    *
    * Runs `lacentrale/listings/get`: one call, at the operation's price; it answers one record.
    * The contract: https://api.lobstr.io/v2/catalog/lacentrale/listings/get
@@ -12771,7 +12771,7 @@ export interface LacentraleListingsResource {
     (options: LacentraleListingsGetOptions, params?: SingleRunParams): Promise<Run<LacentraleListingsGetRecord>>;
   };
   /**
-   * One LaCentrale page: up to 23 vehicles with specifications and public seller phones, for 23 credits per nonempty call even when limit returns fewer records.
+   * One La Centrale page: up to 23 vehicles with specifications and public seller phones, for 23 credits per nonempty call even when limit returns fewer records.
    *
    * Runs `lacentrale/listings/search`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/lacentrale/listings/search
@@ -12791,7 +12791,7 @@ export interface LacentraleSource {
 /** `leboncoin/conversations/...` */
 export interface LeboncoinConversationsResource {
   /**
-   * A connected Leboncoin account's inbox, page after page: each conversation with its listing, the person on the other side, the last message and its date, and its count of unseen messages.
+   * A connected leboncoin account's inbox, page after page: each conversation with its listing, the person on the other side, the last message and its date, and its count of unseen messages.
    *
    * Runs `leboncoin/conversations/list`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/leboncoin/conversations/list
@@ -12839,7 +12839,7 @@ export interface LeboncoinListingsResource {
 /** `leboncoin/messages/...` */
 export interface LeboncoinMessagesResource {
   /**
-   * The messages of one of a connected Leboncoin account's conversations, oldest first, page after page: who wrote, what, when, whether each side has read it, and Leboncoin's ready-made messages told apart.
+   * The messages of one of a connected leboncoin account's conversations, oldest first, page after page: who wrote, what, when, whether each side has read it, and leboncoin's ready-made messages told apart.
    *
    * Runs `leboncoin/messages/list`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/leboncoin/messages/list
@@ -12850,7 +12850,7 @@ export interface LeboncoinMessagesResource {
     iterate(options: LeboncoinMessagesListOptions, params?: IterateParams): AsyncGenerator<LeboncoinMessagesListRecord, void, undefined>;
   };
   /**
-   * Sends a reply with a connected Leboncoin account in one of its conversations, as its messages page does, and answers the message as Leboncoin keeps it.
+   * Sends a reply with a connected leboncoin account in one of its conversations, as its messages page does, and answers the message as leboncoin keeps it.
    *
    * Runs `leboncoin/messages/send`: one call, at the operation's price; it answers one record.
    * The contract: https://api.lobstr.io/v2/catalog/leboncoin/messages/send
@@ -12863,7 +12863,7 @@ export interface LeboncoinMessagesResource {
 /** `leboncoin/phones/...` */
 export interface LeboncoinPhonesResource {
   /**
-   * The phone number a seller shows on one leboncoin.fr listing, read with a connected Leboncoin account.
+   * The phone number a seller shows on one leboncoin.fr listing, read with a connected leboncoin account.
    *
    * Runs `leboncoin/phones/get`: one call, at the operation's price; it answers one record.
    * The contract: https://api.lobstr.io/v2/catalog/leboncoin/phones/get
@@ -13054,7 +13054,7 @@ export interface StackoverflowSource {
 /** `tripadvisor/reviews/...` */
 export interface TripadvisorReviewsResource {
   /**
-   * One page of a TripAdvisor place's reviews (a hotel, a restaurant, an attraction, a tour), 20 at most, each with its rating out of 5, title, text, the visit, the kind of traveler, sub-ratings, tips, photos, the reviewer and the owner's response.
+   * One page of a Tripadvisor place's reviews (a hotel, a restaurant, an attraction, a tour), 20 at most, each with its rating out of 5, title, text, the visit, the kind of traveler, sub-ratings, tips, photos, the reviewer and the owner's response.
    *
    * Runs `tripadvisor/reviews/list`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/tripadvisor/reviews/list
