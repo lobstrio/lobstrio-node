@@ -3,6 +3,14 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.7.0 (2026-12-08)
+
+### Added
+
+- `product_hunt/launches/get`: its typed method, options and record.
+- `product_hunt/launches/list`: its typed method, options and record.
+- `product_hunt/products/get`: its typed method, options and record.
+
 ## 1.6.0 (2026-12-07)
 
 ### Added
