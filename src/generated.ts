@@ -1647,7 +1647,7 @@ export interface BieniciListingsSearchRecord {
     customer_id: string | null;
     agency_id: string | null;
   };
-  /** The call of Bien'ici's API these values were read from. */
+  /** The listing's page on bienici.com, as `url`. */
   source_url: string;
   /** When they were read, UTC. */
   observed_at: string;
@@ -4075,6 +4075,11 @@ export interface GoogleMapsPlacesGetRecord {
       longitude: number | null;
     };
   }>;
+  /** The place this one is in, as its page says it (Located in): a restaurant's hotel, a shop's mall. Its feature_id is an id google_maps/places/get takes. Null when the page names none. */
+  located_in: {
+    name: string;
+    feature_id: string;
+  } | null;
 }
 
 /**
@@ -6246,7 +6251,7 @@ export interface LeboncoinListingsCheckRecord {
   republished_at: string | null;
   /** When leboncoin will take it offline unless renewed, UTC, when leboncoin says so (some listings only). */
   expires_at: string | null;
-  /** The page or address these values were read from. */
+  /** The listing's page on leboncoin.fr: `url`, or, for a listing given by its id alone, its short address (https://www.leboncoin.fr/vi/{id}.htm), which leboncoin.fr opens as the listing. */
   source_url: string;
   /** When they were read, UTC. */
   observed_at: string;
@@ -6878,7 +6883,7 @@ export interface LinkedinJobsGetRecord {
     /** Where LinkedIn took them from (Inferred from the description for this job). */
     note: string | null;
   } | null;
-  /** The call the job was read from. */
+  /** The job's page on LinkedIn, as `url`. */
   source_url: string;
   observed_at: string;
 }
@@ -6973,7 +6978,7 @@ export interface LinkedinJobsSearchRecord {
     /** The benefits counted beside the line, when it says some (+4 benefits). */
     more_benefits: number | null;
   } | null;
-  /** The call the job was read from. */
+  /** The search on LinkedIn, where a person sees these jobs. */
   source_url: string;
   observed_at: string;
 }
@@ -12865,7 +12870,7 @@ export interface YelpBusinessesGetRecord {
   /** The business's name in its page's address: yelp.com/biz/<alias>. */
   alias: string | null;
   name: string | null;
-  /** Other names Yelp knows the business by. */
+  /** Other names Yelp knows the business by, in other scripts, each once: イチランシブヤテン, Ichiran Shibuya. */
   alternate_names: string[];
   /** E.164, from the number Yelp shows and the business's country. */
   phone: string | null;
@@ -13075,7 +13080,7 @@ export interface YelpBusinessesGetRecord {
 /**
  * The options of `yelp/businesses/search`.
  *
- * One page of the businesses Yelp lists for a search, 20 at most, and the sponsored ones it shows with them: each business with its Yelp rating, categories, price, address, coordinates, this week's hours and available review excerpts.
+ * One page of the businesses Yelp lists for a search, 20 at most, and the sponsored ones it shows with them: each business with its Yelp rating, categories, price, address, coordinates, opening hours and available review excerpts.
  */
 export interface YelpBusinessesSearchOptions {
   /**
@@ -13141,7 +13146,7 @@ export interface YelpBusinessesSearchRecord {
   id: string;
   /** The business's name in its page's address: yelp.com/biz/<alias>. */
   alias: string | null;
-  /** Its rank in the search's results, across pages and without sponsored results: 11 is the first of page 2. Null for a sponsored result. */
+  /** Its rank in the search's results, across pages and without sponsored results: 21 is the first of page 2. Null for a sponsored result. */
   position: number | null;
   /** Whether it is a sponsored result, an ad bought for the search; a business that advertises and also ranks comes twice, once each way. */
   sponsored: boolean;
@@ -13168,7 +13173,7 @@ export interface YelpBusinessesSearchRecord {
     } | null;
   } | null;
   name: string;
-  /** Other names Yelp knows the business by, in other languages or scripts. */
+  /** Other names Yelp knows the business by, in other scripts, each once: イチランシブヤテン, Ichiran Shibuya. */
   alternate_names: string[];
   /** E.164 when Yelp provides a phone, for organic and sponsored results alike; null when unavailable. */
   phone: string | null;
@@ -13178,8 +13183,6 @@ export interface YelpBusinessesSearchRecord {
     alias: string | null;
     /** Its name on Yelp: Pizza. */
     title: string;
-    /** The family of categories it belongs to, by alias: restaurants, health, homeservices. */
-    root: string | null;
   }>;
   /** The business's price level, as Yelp shows it; null when Yelp gives none. */
   price: {
@@ -13204,16 +13207,16 @@ export interface YelpBusinessesSearchRecord {
     /** The neighborhoods Yelp files it under: Park Slope. */
     neighborhoods: string[];
   };
-  /** For a business that comes to its customers (a plumber, a mover): the area it serves, as Yelp names it. Null otherwise. */
-  service_area: string | null;
-  /** The business's point on Yelp's map. */
+  /** For a business that comes to its customers (a plumber, a mover): every area it serves, as Yelp names them: Pasadena, CA. Empty otherwise. */
+  service_area: string[];
+  /** The business's point on Yelp's map. Null for a business that shows no public address (most of those that serve an area, a plumber, a mover: `service_area` says where they go), as Yelp's app places it on no map. */
   location: {
     latitude: number;
     longitude: number;
   } | null;
   /** The business's time zone, its hours' own: America/New_York. */
   timezone: string | null;
-  /** This week's opening hours, in the business's time, a holiday's special hours included: each day's openings, none on a day it is closed. A closing after midnight says the next day's time (03:00), midnight itself 24:00. Null when Yelp gives no hours. */
+  /** Its opening hours over a week, in the business's time: each day's openings, none on a day it is closed. A closing after midnight says the next day's time (03:00), midnight itself 24:00. Null when Yelp gives no hours. */
   hours: {
     monday: Array<{
       open: string;
@@ -13244,7 +13247,11 @@ export interface YelpBusinessesSearchRecord {
       close: string;
     }>;
   } | null;
-  /** The review excerpt supplied with the mobile search card, for organic or sponsored results; null when absent. It may differ from the excerpt displayed on the website. */
+  /** Whether Yelp marks the business closed for good. */
+  closed: boolean;
+  /** Whether Yelp marks the business closed for a while. */
+  temporarily_closed: boolean;
+  /** The review excerpt Yelp shows with the result, organic or sponsored; null when absent. It may differ from the excerpt yelp.com shows. */
   snippet: {
     /** Where the excerpt comes from: review. */
     type: string | null;
@@ -13257,7 +13264,7 @@ export interface YelpBusinessesSearchRecord {
     /** The review on the business's page. */
     url: string | null;
   } | null;
-  /** Highlights supplied with the mobile result: Established in 2009, Consultations available. May be empty even when the website displays highlights. */
+  /** The highlights Yelp shows with the result: Established in 2009, Consultations available. May be empty even when yelp.com shows some. */
   highlights: Array<{
     /** Yelp's name for the highlight, the same in every search: YEARS_IN_BUSINESS. */
     id: string | null;
@@ -13265,7 +13272,7 @@ export interface YelpBusinessesSearchRecord {
   }>;
   /** The features of a filter the business has, as the page notes them under it: Pets allowed. */
   tags: string[];
-  /** Actions supplied with the mobile result, such as ordering food or requesting a quote. Website-specific buttons may be absent; empty when the mobile response supplies none. */
+  /** The buttons Yelp shows with the result: ordering food, requesting a quote, a question to ask about the business. Empty when there are none. */
   actions: Array<{
     /** What the button does: order (food, through a partner), quote (ask the business for a quote); null for another kind, its label said. */
     type: 'order' | 'quote' | null;
@@ -13284,40 +13291,28 @@ export interface YelpBusinessesSearchRecord {
     /** The photo, 1000 pixels wide. */
     url: string | null;
     caption: string | null;
-    /** Who posted it, as Yelp names them: Carmen H. */
-    author: string | null;
-    /** What Yelp sees in it: pizza, food. */
-    keywords: string[];
     uploaded_at: string | null;
   } | null;
   /** The photos the results list shows with the business. */
   photos: string[];
   /** The business's page of photos on Yelp. */
   photos_url: string | null;
-  /** Portfolio projects supplied with the result (a car wrapped, a kitchen redone). May be empty because the mobile response omits projects shown on the website. */
-  portfolio_projects: Array<{
-    id: string | null;
-    caption: string | null;
-    photo_url: string | null;
-  }>;
-  /** The professional licenses Yelp verified for the business (a contractor, an electrician). */
-  verified_licenses: Array<{
-    trade: string | null;
-    licensee: string | null;
-    number: string | null;
-    /** Who issued it. */
-    authority: string | null;
-    /** When Yelp verified it, as Yelp says it. */
-    verified_on: string | null;
-    /** When it expires (2027-01-31), where the search says it: on a sponsored result. */
-    expires_on: string | null;
-  }>;
-  /** The place the business is inside of, on Yelp (a shopping center, a food hall); null otherwise. */
-  container_business: {
-    id: string | null;
-    alias: string | null;
-    name: string | null;
+  /** "From this business": what its owner says of it, as yelp/businesses/get's `about`; null when the owner wrote nothing. */
+  about: {
+    history: string | null;
+    year_established: number | null;
+    specialties: string | null;
+    owner: {
+      /** As Yelp shows it: Dean B. */
+      name: string | null;
+      /** As Yelp codes it: business_owner, manager. */
+      role: string | null;
+      bio: string | null;
+      photo_url: string | null;
+    } | null;
   } | null;
+  /** Whether Yelp verified a professional license of the business (a plumber's, an electrician's). The licenses themselves, their trade, number and authority: yelp/businesses/get. */
+  license_verified: boolean;
   /** Whether the business is in Yelp Guaranteed, Yelp's guarantee on a service business's work. */
   yelp_guaranteed: boolean;
   ids: {
@@ -15011,6 +15006,8 @@ export interface ZillowHomesSearchRecord {
     logo_url: string | null;
     /** The agent and license some MLSs require on the card: Kyle Lancaster TREC #736711. */
     agent_line: string | null;
+    /** The credit some MLSs require on the card: Listing provided by My State MLS. */
+    mls_line: string | null;
   };
   /** A new home's builder, as the card names it. */
   builder: string | null;
@@ -16172,7 +16169,7 @@ export interface YelpBusinessesResource {
     (options: YelpBusinessesGetOptions, params?: SingleRunParams): Promise<Run<YelpBusinessesGetRecord>>;
   };
   /**
-   * One page of the businesses Yelp lists for a search, 20 at most, and the sponsored ones it shows with them: each business with its Yelp rating, categories, price, address, coordinates, this week's hours and available review excerpts.
+   * One page of the businesses Yelp lists for a search, 20 at most, and the sponsored ones it shows with them: each business with its Yelp rating, categories, price, address, coordinates, opening hours and available review excerpts.
    *
    * Runs `yelp/businesses/search`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/yelp/businesses/search
