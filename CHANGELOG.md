@@ -3,6 +3,15 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.10.0 (2026-12-13)
+
+### Added
+
+- `linkedin/comments/list`: its typed method, options and record.
+- `linkedin/posts/list`: its typed method, options and record.
+- `linkedin/profiles/get`: its typed method, options and record.
+- `linkedin/reactions/list`: its typed method, options and record.
+
 ## 1.9.0 (2026-12-11)
 
 ### Added
