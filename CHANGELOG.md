@@ -3,6 +3,20 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.11.0 (2026-12-14)
+
+### Added
+
+- `linkedin/conversations/list`: its typed method, options and record.
+- `linkedin/invitations/send`: its typed method, options and record.
+- `linkedin/messages/list`: its typed method, options and record.
+- `linkedin/messages/send`: its typed method, options and record.
+- `vinted/items/get`: its typed method, options and record.
+- `vinted/items/list`: its typed method, options and record.
+- `vinted/items/search`: its typed method, options and record.
+- `vinted/members/get`: its typed method, options and record.
+- `vinted/reviews/list`: its typed method, options and record.
+
 ## 1.10.0 (2026-12-13)
 
 ### Added
