@@ -11332,21 +11332,28 @@ export interface RealtorListingsSearchRecord {
 /**
  * The options of `reddit/comments/list`.
  *
- * One page of a Reddit post's comments, best, top, new, controversial, old or Q&A first, each with what it answers and its depth in the thread, its author, score, text and exact dates, and whether it was edited, removed or pinned.
+ * One page of Reddit comments: a post's, up to 200 at a time, best, top, new, controversial, old or Q&A first, each with what it answers and its depth in the thread, its author, score, text and exact dates, and whether it was edited, removed or pinned; or a user's, 25 at a time, newest first, each with the start of its text, its score, date and the post and subreddit it is under.
  */
 export interface RedditCommentsListOptions {
   /**
-   * The post: its page on Reddit (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say its post: open it and pass the address it leads to.
+   * The post whose comments to list: its page on Reddit (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say its post: open it and pass the address it leads to. Pass `post` or `user`, one of the two.
    * @example "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/"
    * @example "z1c9z"
    */
-  post: string;
+  post?: string;
   /**
-   * The order of the comments, as Reddit's sort menu: best, Reddit's own, as a post opens; top, the highest score first; new, the latest first; controversial, the most disputed first; old, the earliest first; qa, Q&A: the threads its author answered first. A thread's replies follow the same order under it.
+   * The Reddit user whose comments to list, newest first: their name (spez), u/<name>, or the address of their profile (https://www.reddit.com/user/spez/, its comments/ page, old.reddit.com's), as a comment's `author.username` gives it. The list is the comments their profile shows visitors: a user who hides them answers `user_comments_hidden`. Pass `post` or `user`, one of the two.
+   * @example "spez"
+   * @example "u/spez"
+   * @example "https://www.reddit.com/user/spez/comments/"
+   */
+  user?: string;
+  /**
+   * The order of a post's comments, as Reddit's sort menu: best, Reddit's own, as a post opens; top, the highest score first; new, the latest first; controversial, the most disputed first; old, the earliest first; qa, Q&A: the threads its author answered first. A thread's replies follow the same order under it. A user's comments come newest first: with `user`, `sort` is new or left out (`invalid_options`).
    * @default "best"
    */
   sort?: 'best' | 'top' | 'new' | 'controversial' | 'old' | 'qa';
-  /** Where to go on, from `next` in an answer, as it is: opaque, and only for the post and sort it was given with (otherwise `invalid_cursor`). */
+  /** Where to go on, from `next` in an answer, as it is: opaque, and only for the post and sort, or the user, it was given with (otherwise `invalid_cursor`). */
   cursor?: string;
 }
 
@@ -11356,25 +11363,38 @@ export interface RedditCommentsListRecord {
   object: 'comment';
   /** Reddit's full id for the comment (t1_c60o0iw). */
   id: string;
-  /** Its place in the list, from 1, page after page (the folded replies after the comments). */
+  /** Its place in the list, from 1, page after page: in a post's list, the folded replies after the comments; in a user's list, newest first. */
   position: number;
-  /** 0 for a comment on the post, 1 for a reply to it, 2 for a reply to that reply, and so on. */
-  depth: number;
-  /** The comment as its author wrote it, in Reddit's Markdown; null for a comment Reddit gives without its text (a removed one, `is_removed`). */
+  /** 0 for a comment on the post, 1 for a reply to it, 2 for a reply to that reply, and so on. Null in a user's list, which does not say where in its thread a comment is. */
+  depth: number | null;
+  /** The comment as its author wrote it, in Reddit's Markdown; null for a comment Reddit gives without its text (a removed one, `is_removed`). An image or a GIF in it is written ![gif](<id>), its id one of text_images'. Null in a user's list, which gives its first 300 characters (`text_preview`): for the whole, list its post's comments (`post` set to its `post.url`) and find its `id`. */
   text: string | null;
-  /** Its language as Reddit detects it (en); null when Reddit cannot tell (a word or two). */
+  /** In a user's list, the comment's first 300 characters, without its line breaks and formatting, as their profile lists it: a longer comment is cut there. Null in a post's list, whose `text` holds it whole. */
+  text_preview: string | null;
+  /** The images and GIFs placed in its text, in the text's order; empty when it has none. */
+  text_images: Array<{
+    /** The image's id in the text's Markdown (giphy|wjuXuDSQU0sOfJIHS1). */
+    id: string | null;
+    /** The image as Reddit serves it; width and height are its own. */
+    url: string | null;
+    /** As Reddit writes it: image/gif, image/png... Null in a user's list. */
+    mime_type: string | null;
+    width: number | null;
+    height: number | null;
+  }>;
+  /** Its language as Reddit detects it (en); null when Reddit cannot tell (a word or two), and in a user's list, which does not say it. */
   language: string | null;
   /** When it was written, UTC, to the millisecond. */
   created_at: string | null;
-  /** When its author last edited it, UTC; null if never. */
+  /** When its author last edited it, UTC; null if never, and in a user's list, which does not say it. */
   edited_at: string | null;
   /** Its score, upvotes less downvotes, as Reddit shows it; null for a deleted comment. */
   score: number | null;
-  /** Its subreddit hides comments' scores for now (a new comment's, for a while); null for a deleted comment. */
+  /** Its subreddit hides comments' scores for now (a new comment's, for a while); null for a deleted comment and in a user's list. */
   is_score_hidden: boolean | null;
-  /** Its replies at every depth below it, as Reddit counts them (a reply to a reply counts). */
+  /** Its replies at every depth below it, as Reddit counts them (a reply to a reply counts); null in a user's list, which does not count them. */
   replies_count: number | null;
-  /** Who wrote it, as reddit/posts/get gives a post's author; null when Reddit gives no one (a removed comment). Read `status` to know whether the account is active, deleted or unavailable: a deleted account has no username, and only an active account comes with its profile. */
+  /** Who wrote it, as reddit/posts/get gives a post's author; null when Reddit gives no one (a removed comment). Read `status` to know whether the account is active, deleted or unavailable: a deleted account has no username, and only an active account comes with its profile. In a user's list, the user: their id, their name as Reddit writes it (AgentSearchEngine, whatever the case `user` gave), `status` and profile's page; the rest of their profile null. */
   author: {
     /** Reddit's full id for the account (t2_1w72). Null for a deleted account. */
     id: string | null;
@@ -11399,13 +11419,13 @@ export interface RedditCommentsListRecord {
     /** Today is its account's anniversary (its cake day). Null when Reddit does not say (a deleted or unavailable account). */
     is_cake_day: boolean | null;
   } | null;
-  /** The achievement Reddit shows beside its author in this subreddit; null for none. */
+  /** The achievement Reddit shows beside its author in this subreddit; null for none, and in a user's list, which does not show it. */
   author_badge: {
     /** Top 1% Commenter. */
     label: string;
     image_url: string | null;
   } | null;
-  /** The flair its author wears in this subreddit (u/PresidentObama's Obama in r/IAmA); null when none. */
+  /** The flair its author wears in this subreddit (u/PresidentObama's Obama in r/IAmA); null when none, and in a user's list. */
   author_flair: {
     /** Its text. */
     text: string | null;
@@ -11416,61 +11436,62 @@ export interface RedditCommentsListRecord {
     /** The subreddit's flair it is, when it is one of the subreddit's own. */
     template_id: string | null;
   } | null;
-  /** Its author speaks in an office, as Reddit marks it: moderator, admin; null for anyone's comment. */
+  /** Its author speaks in an office, as Reddit marks it: moderator, admin; null for anyone's comment, and in a user's list, which does not say it. */
   distinguished_as: string | null;
-  /** Its author is the post's (OP); null for a deleted comment. */
+  /** Its author is the post's (OP); null for a deleted comment and in a user's list. */
   is_op: boolean | null;
-  /** Pinned at the top of the post's comments by its subreddit's moderators; null for a deleted comment. */
+  /** Pinned at the top of the post's comments by its subreddit's moderators; null for a deleted comment and in a user's list. */
   is_stickied: boolean | null;
-  /** No one can reply to it any more; null for a deleted comment. */
+  /** No one can reply to it any more; null for a deleted comment and in a user's list. */
   is_locked: boolean | null;
-  /** Too old to be replied to or voted on; null for a deleted comment. */
+  /** Too old to be replied to or voted on; null for a deleted comment and in a user's list. */
   is_archived: boolean | null;
-  /** Removed by the subreddit's moderators: it keeps its place, its date, its score and its replies, without its author or text; null for a deleted comment. */
+  /** Removed by the subreddit's moderators: it keeps its place, its date, its score and its replies, without its author or text; null for a deleted comment and in a user's list. */
   is_removed: boolean | null;
-  /** Who took it down, as Reddit says it: moderator, or deleted (its author deleted it); null when it is up. */
+  /** Who took it down, as Reddit says it: moderator, or deleted (its author deleted it); null when it is up, and in a user's list. */
   removed_by: string | null;
-  /** Its author deleted it: it keeps its place, its date and its replies, without its text, author or score, as Reddit shows [deleted]. */
+  /** Its author deleted it: it keeps its place, its date and its replies, without its text, author or score, as Reddit shows [deleted]. A user's list holds none: false there. */
   is_deleted: boolean;
-  /** Reddit shows it folded at first (a low score, for one). */
-  is_collapsed: boolean;
-  /** Why Reddit folds it, as Reddit says it: low_score; null when it does not. */
+  /** Reddit shows it folded at first (a low score, for one); null in a user's list, which folds none. */
+  is_collapsed: boolean | null;
+  /** Why Reddit folds it, as Reddit says it: low_score; null when it does not, and in a user's list. */
   collapsed_reason: string | null;
-  /** The post it is under. */
+  /** The post it is under. In a user's list, its id, title and page; its count and flags null, which the list does not give (reddit/posts/get gives them). */
   post: {
     /** Reddit's full id for the post (t3_z1c9z). */
     id: string;
     title: string | null;
-    /** The post's page on Reddit. */
+    /** The post's page on Reddit. In a user's list, by its id (https://www.reddit.com/r/<subreddit>/comments/<id>/, or https://www.reddit.com/comments/<id>/ for a post on a user's profile or since deleted). */
     url: string | null;
-    /** Its comments as Reddit counts them, as reddit/posts/get gives it. It can be more than this list gives: comments deleted or removed without replies are counted and not listed (65 counted, 58 listed, 15/12). */
+    /** Its comments as Reddit counts them, as reddit/posts/get gives it. It can be more than this list gives: comments deleted or removed without replies are counted and not listed (65 counted, 58 listed, 15/12). Null in a user's list. */
     comment_count: number | null;
-    /** No new comment can be posted under it. */
-    is_locked: boolean;
-    /** Marked for adults (NSFW). */
-    is_nsfw: boolean;
+    /** No new comment can be posted under it; null in a user's list. */
+    is_locked: boolean | null;
+    /** Marked for adults (NSFW); null in a user's list. */
+    is_nsfw: boolean | null;
   };
-  /** The subreddit the post is in; null for a post on a user's profile. */
+  /** The subreddit the post is in; null for a post on a user's profile, and in a user's list for a post since deleted, whose subreddit it does not name. In a user's list, its name and page; its id and quarantine null. */
   subreddit: {
-    /** Reddit's full id for it (t5_2qzb6). */
-    id: string;
+    /** Reddit's full id for it (t5_2qzb6); null in a user's list. */
+    id: string | null;
     /** IAmA, after r/. */
     name: string | null;
     url: string | null;
-    /** Reddit quarantined it. */
-    is_quarantined: boolean;
+    /** Reddit quarantined it; null in a user's list. */
+    is_quarantined: boolean | null;
   } | null;
   ids: {
     comment_id: string;
     post_id: string;
-    /** What it answers: the post (t3_...) for a comment on the post, or the comment it replies to (t1_...). */
-    parent_id: string;
+    /** What it answers: the post (t3_...) for a comment on the post, or the comment it replies to (t1_...). Null in a user's list, which does not say it. */
+    parent_id: string | null;
+    /** Null in a user's list. */
     subreddit_id: string | null;
     author_id: string | null;
   };
-  /** The comment on Reddit: its own page under the post. */
+  /** The comment on Reddit: its own page under the post (in a user's list, https://www.reddit.com/r/<subreddit>/comments/<post>/comment/<comment>/). */
   url: string | null;
-  /** The comment on Reddit, its own page under the post. */
+  /** Where it was read, a page a person opens: in a post's list, the comment's own page under the post; in a user's list, the user's comments page, newest first (https://www.reddit.com/user/<name>/comments/?sort=new). */
   source_url: string | null;
   /** When it was read, UTC. */
   observed_at: string;
@@ -20958,15 +20979,15 @@ export interface RealtorSource {
 /** `reddit/comments/...` */
 export interface RedditCommentsResource {
   /**
-   * One page of a Reddit post's comments, best, top, new, controversial, old or Q&A first, each with what it answers and its depth in the thread, its author, score, text and exact dates, and whether it was edited, removed or pinned.
+   * One page of Reddit comments: a post's, up to 200 at a time, best, top, new, controversial, old or Q&A first, each with what it answers and its depth in the thread, its author, score, text and exact dates, and whether it was edited, removed or pinned; or a user's, 25 at a time, newest first, each with the start of its text, its score, date and the post and subreddit it is under.
    *
    * Runs `reddit/comments/list`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/reddit/comments/list
    */
   list: {
-    (options: RedditCommentsListOptions, params?: RunParams): Promise<Run<RedditCommentsListRecord>>;
+    (options?: RedditCommentsListOptions, params?: RunParams): Promise<Run<RedditCommentsListRecord>>;
     /** Every record, page after page, until the last page or a cap (`maxRecords`, `maxPages`): each page is a call. */
-    iterate(options: RedditCommentsListOptions, params?: IterateParams): AsyncGenerator<RedditCommentsListRecord, void, undefined>;
+    iterate(options?: RedditCommentsListOptions, params?: IterateParams): AsyncGenerator<RedditCommentsListRecord, void, undefined>;
   };
 }
 
