@@ -863,7 +863,7 @@ export interface AmazonOffersListRecord {
   ships_from: string | null;
   /** Amazon stores and ships it, for its seller (Fulfilled by Amazon) or as the seller; false when the seller ships it. */
   is_fulfilled_by_amazon: boolean;
-  /** The delivery Amazon promises for it to a buyer in `country`. Where Amazon cannot deliver the offer there, its words alone (Sorry, your selected delivery location is beyond seller's shipping coverage for this item. ...: 9 of amazon.com.au's 11 offers of a US book, 17/12), every other value null. Null when Amazon says nothing of it. */
+  /** The delivery Amazon promises for it to a buyer in `country`. Where Amazon cannot deliver the offer there, its words alone (Sorry, your selected delivery location is beyond seller's shipping coverage for this item. ...: 9 of amazon.com.au's 11 offers of a US book, 17/12), every other value null; so too where it promises no day (FREE delivery alone). Null when Amazon says nothing of it. */
   delivery: {
     /** As Amazon writes it, in the site's language, its condition included (FREE delivery Tomorrow, December 18. Order within 7 hrs 20 mins.; FREE delivery December 27 - 31 on orders shipped by Amazon over $25). */
     text: string | null;
@@ -4063,15 +4063,78 @@ export interface FacebookMarketplaceListingsGetRecord {
 /**
  * The options of `facebook_marketplace/listings/search`.
  *
- * The listings of a Facebook Marketplace page, a category with its filters or a search by keywords, page after page: title, price, town, date, seller and photo of each.
+ * The listings of Facebook Marketplace around a place, by keywords or a category, with Facebook's filters, page after page: title, price, town, date, seller and photo of each.
  */
 export interface FacebookMarketplaceListingsSearchOptions {
   /**
-   * The address of a Marketplace page as the browser shows it, from facebook.com, m.facebook.com or web.facebook.com: a category with its filters (facebook.com/marketplace/nyc/vehicles/?minYear=2018&sortBy= creation_time_descend), or a search (facebook.com/marketplace/nyc/search/?query=iphone 15&maxPrice=600). The filters are Facebook's, as its page writes them in the address. Every category of Marketplace is read, its rentals included (checked on its 18 on 24/11, signed out and with an account). Home Sales is shown to logged-in visitors only: it needs an `account` (`account_required` without). One listing's page is refused, and so is Marketplace's home (`invalid_search`).
-   * @example "https://www.facebook.com/marketplace/nyc/vehicles/?minYear=2018&maxMileage=80000&sortBy=creation_time_descend"
-   * @example "https://www.facebook.com/marketplace/la/search/?query=iphone%2015"
+   * The words to search, as Facebook's search box takes them (pinball machine, iphone 15). Facebook's search is broad: listings without the words come among the others (a toy, a trading card for pinball machine, newest first above all); each one's `title` says what it is. Leave it out to list a `category` whole. Cars (vehicles), rentals (propertyrentals) and Home Sales are listed without words: narrow them with their filters.
+   * @example "pinball machine"
+   * @example "iphone 15"
    */
-  search: string;
+  query?: string;
+  /**
+   * The category, by the name Marketplace gives it in its addresses (facebook.com/marketplace/nyc/vehicles): vehicles for cars and every other vehicle (motorcycles, scooters, trucks, trailers), propertyrentals for rentals, propertyforsale for Home Sales (shown to logged-in visitors only: it needs an `account`), electronics, toys, instruments for musical instruments, free for Free Stuff. With `query`, the search within it.
+   * @example "vehicles"
+   * @example "electronics"
+   */
+  category?: 'apparel' | 'classifieds' | 'electronics' | 'entertainment' | 'family' | 'free' | 'garden' | 'hobbies' | 'home' | 'home-improvements' | 'instruments' | 'office-supplies' | 'pets' | 'propertyforsale' | 'propertyrentals' | 'sports' | 'toys' | 'vehicles';
+  /**
+   * Where to search, as a person types it in Facebook's location box: a city with its state or country in full (Phoenix, Arizona; London, United Kingdom), a ZIP code (85012), a neighborhood. It is the box's suggestion the text names: the city of that name first (Phoenix is Phoenix, Arizona, not a Phoenix the box lists before it), else a ZIP code, else a suggestion named so, else the box's first. Facebook's box knows no state written short (Phoenix, AZ): `place_not_found`, as for a text it suggests nothing for. A ZIP code is searched around its own point. Give `location` or `location_id`, one of them.
+   * @example "Phoenix, Arizona"
+   * @example "85012"
+   */
+  location?: string;
+  /**
+   * Where to search, as Marketplace names the place in its addresses: a city's name there (nyc, la, vegas, phoenix, blythe-ca) or its number (112817172065857). A name Facebook does not know (lasvegas, where its own is vegas) is refused with `place_not_found`: Facebook answers it with another place's listings. Give `location` or `location_id`, one of them.
+   * @example "nyc"
+   * @example "112817172065857"
+   */
+  location_id?: string;
+  /**
+   * How far around the place, in km (805 km is 500 miles), as Facebook's own filter. Leave it out for Facebook's own: 65 km (40 miles) signed out. Facebook does not keep to it as a circle, measured on 18/12/2026 around Phoenix (pinball machines from $3,000): signed out, the same listings of the metro for every radius from 1 to 1,000 km, and for a few searches listings on and on beyond it, as far as Los Angeles; with an account, 40 and 500 km gave the same 33 listings. To cover several cities, search each. Rentals (`propertyrentals`) are shown to a visitor around the place without a radius: leave it out for them, unless with an `account`.
+   * @example 65
+   */
+  radius_km?: number;
+  /**
+   * The lowest price, itself included, in the currency of the listings around the place (dollars in the US).
+   * @example 3000
+   */
+  price_min?: number;
+  /**
+   * The highest price, itself included, in the currency of the listings around the place.
+   * @example 600
+   */
+  price_max?: number;
+  /**
+   * Only listings in these conditions, as Facebook's Condition filter (New, Used - like new, Used - good, Used - fair).
+   * @example ["used_like_new","used_good"]
+   */
+  condition?: Array<'new' | 'used_like_new' | 'used_good' | 'used_fair'>;
+  /**
+   * Only listings listed in the last day, 7 days or 30 days, as Facebook's Date listed filter.
+   * @example 1
+   */
+  days_since_listed?: 1 | 7 | 30;
+  /**
+   * Only listings to pick up locally, or only those shipped, as Facebook's Delivery method filter. Leave it out for both.
+   * @example "local_pick_up"
+   */
+  delivery_method?: 'local_pick_up' | 'shipping';
+  /**
+   * The list's own filters, each by the name Facebook gives it in its addresses (or the label its panel shows: "Body style"), as its panel shows them to a visitor in the US: for `vehicles`, topLevelVehicleType, make, model, carType (body style), transmissionType, vehicleYear and vehicleMileage (miles in the US); for `propertyrentals`, minBedrooms, minBathrooms, propertyType, petsType, areaSize (square feet) and isC2CListingOnly; a brand for electronics, home, home-improvements, pets, toys and apparel (and isVintage); `availability` (Available or Sold) for a search without a category. A value or a list takes Facebook's ids or the labels its panel shows ("SUV" or suv, "Toyota"); a range takes `min`, `max` or both; a boolean true. A model goes with its make. Only the list's own filters are taken, each value checked: `invalid_input` names the filters or the values closest to what was given. Each list's filters and their values: https://api.lobstr.io/v2/lists/facebook_marketplace/<category>.md (vehicles.md, propertyrentals.md, search.md). Facebook decides what it keeps to: on 18/12/2026, from the US and signed out, it kept to the rentals' filters (22 of 23 listings houses of 4 bedrooms or more) and in part to a search's availability (9 of 15 sold), and gave a category's own list whatever the filters of cars or a brand (3 Toyotas in 24 for Toyota SUVs from 2018; 2 AirPods in 24 for Apple). 2.0.0's `year` and `mileage` are vehicleYear and vehicleMileage.
+   * @example {"make":"Toyota","carType":["SUV"],"vehicleYear":{"min":2018},"vehicleMileage":{"max":80000}}
+   * @example {"minBedrooms":{"min":3},"propertyType":["House","Townhouse"]}
+   * @example {"availability":"Sold"}
+   */
+  filters?: Record<string, string | number | Array<string | number> | {
+    min?: number;
+    max?: number;
+  } | boolean>;
+  /**
+   * The order, as the list's Sort by menu: best match, nearest first, newest first, cheapest first, dearest first for every list; farthest first for cars and rentals; oldest first, lowest or highest mileage, newest or oldest year for cars (each list's: https://api.lobstr.io/v2/lists/facebook_marketplace/<category>.md). Leave it out for Facebook's own (Suggested). Newest first is Facebook's order, which can be some hours out (`created_at` says when each listing was listed). Nearest first goes on, past the listings of the search, with other listings nearby.
+   * @example "creation_time_descend"
+   */
+  sort?: 'best_match' | 'distance_ascend' | 'distance_descend' | 'creation_time_descend' | 'creation_time_ascend' | 'price_ascend' | 'price_descend' | 'vehicle_mileage_ascend' | 'vehicle_mileage_descend' | 'vehicle_year_descend' | 'vehicle_year_ascend';
   /**
    * A connected Facebook account to read with (partner listings come back marked with one), connected with POST /v2/accounts {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a visitor's browser: never an account taken in silence.
    * @example "acc_7Hq2Kd9mX4pL"
@@ -21430,15 +21493,15 @@ export interface FacebookMarketplaceListingsResource {
     (options: FacebookMarketplaceListingsGetOptions, params?: SingleRunParams): Promise<Run<FacebookMarketplaceListingsGetRecord>>;
   };
   /**
-   * The listings of a Facebook Marketplace page, a category with its filters or a search by keywords, page after page: title, price, town, date, seller and photo of each.
+   * The listings of Facebook Marketplace around a place, by keywords or a category, with Facebook's filters, page after page: title, price, town, date, seller and photo of each.
    *
    * Runs `facebook_marketplace/listings/search`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/facebook_marketplace/listings/search
    */
   search: {
-    (options: FacebookMarketplaceListingsSearchOptions, params?: RunParams): Promise<Run<FacebookMarketplaceListingsSearchRecord>>;
+    (options?: FacebookMarketplaceListingsSearchOptions, params?: RunParams): Promise<Run<FacebookMarketplaceListingsSearchRecord>>;
     /** Every record, page after page, until the last page or a cap (`maxRecords`, `maxPages`): each page is a call. */
-    iterate(options: FacebookMarketplaceListingsSearchOptions, params?: IterateParams): AsyncGenerator<FacebookMarketplaceListingsSearchRecord, void, undefined>;
+    iterate(options?: FacebookMarketplaceListingsSearchOptions, params?: IterateParams): AsyncGenerator<FacebookMarketplaceListingsSearchRecord, void, undefined>;
   };
 }
 
