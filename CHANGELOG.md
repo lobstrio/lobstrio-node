@@ -3,6 +3,16 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.18.0 (2026-12-23)
+
+### Added
+
+- `ebay/listings/get`: its typed method, options and record.
+- `ebay/listings/search`: its typed method, options and record.
+- `ebay/reviews/list`: its typed method, options and record.
+- `ebay/sellers/get`: its typed method, options and record.
+- `reddit/subreddits/get`: its typed method, options and record.
+
 ## 1.17.0 (2026-12-22)
 
 ### Added
