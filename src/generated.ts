@@ -3694,6 +3694,7 @@ export interface EbayListingsGetRecord {
   observed_at: string;
   /** The seller's full description of the listing, as HTML; null when eBay does not give it. */
   description?: string | null;
+  /** The item specifics as the listing's page shows them: the seller's, then those eBay adds itself (Country of Origin). The condition, quantities, item number and category are their own fields. */
   aspects?: Array<{
     /** The item-specific name. */
     name: string;
@@ -3706,7 +3707,7 @@ export interface EbayListingsGetRecord {
 /**
  * The options of `ebay/listings/search`.
  *
- * One page of eBay listings for a search on one of 13 eBay sites, for sale, sold or ended, with eBay's own filters and sorts: each listing's price, condition, auction bids and end, sale date, seller and feedback, shipping, sales and watchers.
+ * Up to 200 eBay listings a call for a search on one of 13 eBay sites, for sale, sold or ended, with eBay's own filters and sorts: each listing's price, condition, auction bids and end, sale date, seller and feedback, shipping, sales and watchers.
  */
 export interface EbayListingsSearchOptions {
   /**
@@ -3849,8 +3850,8 @@ export interface EbayListingsSearchRecord {
     username: string;
     /** The seller's feedback score. */
     feedback_count: number;
-    /** The share of positive feedback, in percent. */
-    positive_feedback_percent: number;
+    /** The share of positive feedback over the last 12 months, in percent, or null when the seller has no rating in that time (the card writes 0%). */
+    positive_feedback_percent: number | null;
   } | null;
   /** The catalog product's rating by buyers, when eBay shows it. */
   product_rating: {
@@ -7848,7 +7849,7 @@ export interface InstagramProfilesGetRecord {
   has_reels: boolean;
   /** When it last posted a story, in UTC; null when Instagram says none. */
   latest_story_at: string | null;
-  /** The story highlights under the bio, in their order. */
+  /** The story highlights under the bio, in their order: the first 10, as Instagram shows a visitor no more. */
   highlights: Array<{
     id: string | null;
     title: string | null;
@@ -23373,7 +23374,7 @@ export interface EbayListingsResource {
     (options: EbayListingsGetOptions, params?: SingleRunParams): Promise<Run<EbayListingsGetRecord>>;
   };
   /**
-   * One page of eBay listings for a search on one of 13 eBay sites, for sale, sold or ended, with eBay's own filters and sorts: each listing's price, condition, auction bids and end, sale date, seller and feedback, shipping, sales and watchers.
+   * Up to 200 eBay listings a call for a search on one of 13 eBay sites, for sale, sold or ended, with eBay's own filters and sorts: each listing's price, condition, auction bids and end, sale date, seller and feedback, shipping, sales and watchers.
    *
    * Runs `ebay/listings/search`: one call, at the operation's price; `nextPage()` on the answer for the next page, or `.iterate()` for every record.
    * The contract: https://api.lobstr.io/v2/catalog/ebay/listings/search

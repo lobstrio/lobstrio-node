@@ -3,6 +3,12 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.19.1 (2026-12-25)
+
+### Changed
+
+- Types and descriptions regenerated from the API's OpenAPI: options, fields or wording of existing operations.
+
 ## 1.19.0 (2026-12-24)
 
 ### Added
