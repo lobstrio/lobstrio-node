@@ -3,6 +3,16 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.20.0 (2026-12-26)
+
+### Added
+
+- `instagram/comments/list`: its typed method, options and record.
+- `instagram/posts/get`: its typed method, options and record.
+- `instagram/posts/list`: its typed method, options and record.
+- `instagram/posts/search`: its typed method, options and record.
+- `instagram/reels/list`: its typed method, options and record.
+
 ## 1.19.1 (2026-12-25)
 
 ### Changed
