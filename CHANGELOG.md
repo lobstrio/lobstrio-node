@@ -3,6 +3,18 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.22.0 (2026-12-29)
+
+### Added
+
+- `facebook/comments/list`: its typed method, options and record.
+- `facebook_ads/ads/get`: its typed method, options and record.
+- `facebook_ads/ads/search`: its typed method, options and record.
+- `facebook_groups/posts/list`: its typed method, options and record.
+- `facebook_pages/pages/get`: its typed method, options and record.
+- `facebook_pages/posts/list`: its typed method, options and record.
+- `facebook_pages/reviews/list`: its typed method, options and record.
+
 ## 1.21.0 (2026-12-28)
 
 ### Added
