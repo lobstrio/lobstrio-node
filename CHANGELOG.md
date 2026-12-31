@@ -3,6 +3,17 @@
 All notable changes to `lobstrio`, the Node.js SDK for lobstr.io's API v2, are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.24.0 (2026-12-31)
+
+### Added
+
+- `indeed/companies/get`: its typed method, options and record.
+- `indeed/jobs/get`: its typed method, options and record.
+- `indeed/jobs/search`: its typed method, options and record.
+- `indeed/reviews/list`: its typed method, options and record.
+- `indeed/salaries/get`: its typed method, options and record.
+- `indeed/salaries/list`: its typed method, options and record.
+
 ## 1.23.0 (2026-12-30)
 
 ### Added
